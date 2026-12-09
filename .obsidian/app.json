@@ -1,0 +1,9 @@
+{
+  "spellcheck": false,
+  "strictLineBreaks": false,
+  "showLineNumber": true,
+  "readableLineLength": true,
+  "defaultViewMode": "preview",
+  "livePreview": true,
+  "attachmentFolderPath": "assets"
+}
