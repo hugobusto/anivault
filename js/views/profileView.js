@@ -126,6 +126,11 @@ window.AniVault.views = window.AniVault.views || {};
                   <span class="material-symbols-outlined text-[16px]">cloud_download</span>
                   <span>Descargar nube a este dispositivo (actualizar local)</span>
                 </button>
+
+                <button id="btn-optimize-db-storage" class="w-full py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-primary text-xs font-bold transition-all flex items-center justify-center gap-1.5 border border-primary/20 shadow-sm">
+                  <span class="material-symbols-outlined text-[16px]">compress</span>
+                  <span>Optimizar espacio en Base de Datos (${store.getEstimatedStorageStats().label})</span>
+                </button>
               </div>
             ` : `
               <p class="text-xs text-on-surface-variant leading-relaxed">
@@ -241,41 +246,20 @@ window.AniVault.views = window.AniVault.views || {};
       if (editAvatarBtn && avatarFileInput) {
         editAvatarBtn.onclick = () => avatarFileInput.click();
 
-        avatarFileInput.onchange = (e) => {
+        avatarFileInput.onchange = async (e) => {
           const file = e.target.files?.[0];
           if (!file) return;
 
-          const reader = new FileReader();
-          reader.onload = (event) => {
-            const rawDataUrl = event.target.result;
-            const img = new Image();
-            img.onload = () => {
-              try {
-                const maxSize = 256;
-                const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
-                const w = Math.max(1, Math.round(img.width * scale));
-                const h = Math.max(1, Math.round(img.height * scale));
-                const canvas = document.createElement('canvas');
-                canvas.width = w;
-                canvas.height = h;
-                const ctx = canvas.getContext('2d');
-                ctx.drawImage(img, 0, 0, w, h);
-                const compressedUrl = canvas.toDataURL('image/jpeg', 0.85);
-                store.updateUser({ avatarUrl: compressedUrl });
-              } catch (_err) {
-                store.updateUser({ avatarUrl: rawDataUrl });
-              }
-              this.render(container);
-              window.AniVault.ui.showToast('Foto de perfil actualizada ✨', 'success');
-            };
-            img.onerror = () => {
-              store.updateUser({ avatarUrl: rawDataUrl });
-              this.render(container);
-              window.AniVault.ui.showToast('Foto de perfil actualizada ✨', 'success');
-            };
-            img.src = rawDataUrl;
-          };
-          reader.readAsDataURL(file);
+          const compressedUrl = await window.AniVault.ui.compressImage(file, {
+            maxDimension: 192,
+            quality: 0.78,
+            skipUnderBytes: 25000
+          });
+          if (compressedUrl) {
+            store.updateUser({ avatarUrl: compressedUrl });
+            this.render(container);
+            window.AniVault.ui.showToast('Foto de perfil optimizada y actualizada ✨', 'success');
+          }
         };
       }
 
@@ -372,6 +356,25 @@ window.AniVault.views = window.AniVault.views || {};
           } else {
             window.AniVault.ui.showToast('Error al descargar: ' + ((res && res.message) || ''), 'error');
           }
+        };
+      }
+
+      // Optimizar peso de imágenes y registros en Supabase
+      const optimizeDbBtn = container.querySelector('#btn-optimize-db-storage');
+      if (optimizeDbBtn) {
+        optimizeDbBtn.onclick = async () => {
+          optimizeDbBtn.disabled = true;
+          optimizeDbBtn.innerHTML = '<span class="material-symbols-outlined text-[16px] animate-spin">compress</span> Optimizando imágenes...';
+          const res = await store.optimizeDatabaseStorage();
+          if (res.optimizedCount > 0) {
+            const savedText = res.savedBytes >= 1048576
+              ? `${(res.savedBytes / 1048576).toFixed(2)} MB`
+              : `${Math.max(1, Math.round(res.savedBytes / 1024))} KB`;
+            window.AniVault.ui.showToast(`✅ Optimizados ${res.optimizedCount} elementos (-${savedText} ahorrados)`, 'success');
+          } else {
+            window.AniVault.ui.showToast('Tu base de datos ya está completamente optimizada ✨', 'info');
+          }
+          this.render(container);
         };
       }
 

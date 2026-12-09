@@ -125,8 +125,12 @@ C:\proyectos\AniVault\
    - Credenciales públicas embebidas en `supabase.js`, aislamiento por `user_id` en Supabase y `localStorage` segmentado (`anivault_library_v4_<uid>`).
    - `loginView.js` con pestañas Iniciar Sesión / Crear Cuenta, Google OAuth PKCE y guardia en `router.js`.
 7. **Avatar desde dispositivo y 30 Rangos Automáticos:**
-   - En `profileView.js`, pulsar la cámara abre el explorador de archivos en PC o galería/archivos en móvil (`<input type="file" accept="image/*">`), comprime a máx. `256x256` JPEG en `<canvas>` y lo sincroniza con `user_settings`.
+   - En `profileView.js`, pulsar la cámara abre el explorador de archivos en PC o galería/archivos en móvil (`<input type="file" accept="image/*">`), comprime a máx. `192px` WebP/JPEG y lo sincroniza con `user_settings`.
    - `OTAKU_RANKS` en `js/seedData.js` define **30 rangos progresivos** según el número de animes guardados (`Humano` con 0 hasta `Dios del Anime` con 550+, ampliable añadiendo filas). El rango es de solo lectura y no se puede editar manualmente.
+8. **Optimización de almacenamiento en Base de Datos (`ui.js`, `addView.js`, `store.js`, `supabase.js`, `profileView.js`):**
+   - `ui.compressImage()` comprime y redimensiona carátulas (máx. `480px`, WebP `0.78`) y avatares (máx. `192px`, WebP `0.78`), reduciendo imágenes de varios MB a ~15–30 KB.
+   - Se eliminó la duplicación de `coverUrl` en `bannerUrl` / `banner_url` (`detailView.js` ya usa `coverUrl` como respaldo).
+   - `store.optimizeDatabaseStorage()` comprime automáticamente registros antiguos pesados y cuenta con botón manual **Optimizar espacio en Base de Datos** en `profileView.js`.
 
 ---
 

@@ -135,6 +135,10 @@ window.AniVault = window.AniVault || {};
           if (window.AniVault.router && typeof window.AniVault.router.refreshCurrentView === 'function') {
             window.AniVault.router.refreshCurrentView();
           }
+          // Si hay registros pesados antiguos en Supabase, optimizarlos en segundo plano
+          if (this.hasHeavyMedia()) {
+            this.optimizeDatabaseStorage({ silent: true });
+          }
         }
       } catch (err) {
         console.warn('Sync background falló:', err);
@@ -237,7 +241,7 @@ window.AniVault = window.AniVault || {};
         genres: animeData.genres || '',
         status: animeData.status || 'airing',
         coverUrl: animeData.coverUrl || 'https://images.unsplash.com/photo-1578632767115-351597cf2477?w=600&q=80',
-        bannerUrl: animeData.bannerUrl || animeData.coverUrl || 'https://images.unsplash.com/photo-1578632767115-351597cf2477?w=1200&q=80',
+        bannerUrl: (animeData.bannerUrl && animeData.bannerUrl !== animeData.coverUrl) ? animeData.bannerUrl : '',
         rating: Number(animeData.rating) || 8.0,
         favorite: Boolean(animeData.favorite),
         notes: animeData.notes || '',
@@ -542,6 +546,94 @@ window.AniVault = window.AniVault || {};
         return { success: false, message: 'Inicia sesión para subir tu biblioteca a la nube.' };
       }
       return await supabase.syncAll(this.animes);
+    }
+
+    getEstimatedStorageStats() {
+      const animesBytes = JSON.stringify(this.animes || []).length;
+      const userBytes = JSON.stringify(this.user || {}).length;
+      const totalBytes = animesBytes + userBytes;
+      const label = totalBytes >= 1048576
+        ? `${(totalBytes / 1048576).toFixed(2)} MB`
+        : `${Math.max(1, Math.round(totalBytes / 1024))} KB`;
+      return { totalBytes, label, hasHeavy: this.hasHeavyMedia() };
+    }
+
+    hasHeavyMedia() {
+      const heavyAvatar = typeof this.user?.avatarUrl === 'string' && this.user.avatarUrl.startsWith('data:image/') && this.user.avatarUrl.length > 35000;
+      const heavyAnime = (this.animes || []).some(a =>
+        (typeof a.coverUrl === 'string' && a.coverUrl.startsWith('data:image/') && a.coverUrl.length > 45000) ||
+        (typeof a.bannerUrl === 'string' && a.bannerUrl && (a.bannerUrl === a.coverUrl || (a.bannerUrl.startsWith('data:image/') && a.bannerUrl.length > 45000)))
+      );
+      return heavyAvatar || heavyAnime;
+    }
+
+    async optimizeDatabaseStorage({ silent = false } = {}) {
+      const ui = window.AniVault.ui;
+      const supabase = window.AniVault.supabaseService;
+      if (!ui || typeof ui.compressImage !== 'function') {
+        return { success: false, optimizedCount: 0, savedBytes: 0 };
+      }
+
+      const beforeBytes = this.getEstimatedStorageStats().totalBytes;
+      let optimizedCount = 0;
+      const changedAnimes = [];
+
+      for (let i = 0; i < this.animes.length; i++) {
+        const anime = this.animes[i];
+        let changed = false;
+
+        if (typeof anime.coverUrl === 'string' && anime.coverUrl.startsWith('data:image/') && anime.coverUrl.length > 45000) {
+          const compressed = await ui.compressImage(anime.coverUrl, { maxDimension: 480, quality: 0.78, skipUnderBytes: 35000 });
+          if (compressed && compressed.length < anime.coverUrl.length) {
+            anime.coverUrl = compressed;
+            changed = true;
+          }
+        }
+
+        if (anime.bannerUrl) {
+          if (anime.bannerUrl === anime.coverUrl) {
+            anime.bannerUrl = '';
+            changed = true;
+          } else if (anime.bannerUrl.startsWith('data:image/') && anime.bannerUrl.length > 45000) {
+            const compressedBanner = await ui.compressImage(anime.bannerUrl, { maxDimension: 480, quality: 0.78, skipUnderBytes: 35000 });
+            if (compressedBanner && compressedBanner.length < anime.bannerUrl.length) {
+              anime.bannerUrl = compressedBanner;
+              changed = true;
+            }
+          }
+        }
+
+        if (changed) {
+          optimizedCount++;
+          changedAnimes.push(anime);
+        }
+      }
+
+      if (typeof this.user?.avatarUrl === 'string' && this.user.avatarUrl.startsWith('data:image/') && this.user.avatarUrl.length > 35000) {
+        const compressedAvatar = await ui.compressImage(this.user.avatarUrl, { maxDimension: 192, quality: 0.78, skipUnderBytes: 25000 });
+        if (compressedAvatar && compressedAvatar.length < this.user.avatarUrl.length) {
+          this.user.avatarUrl = compressedAvatar;
+          optimizedCount++;
+          if (supabase && supabase.isAuthenticated()) {
+            await supabase.upsertUserProfile(this.user);
+          }
+        }
+      }
+
+      if (optimizedCount > 0) {
+        this.saveLocal();
+        if (supabase && supabase.isAuthenticated() && changedAnimes.length > 0) {
+          await supabase.syncAll(changedAnimes);
+        }
+      }
+
+      const afterBytes = this.getEstimatedStorageStats().totalBytes;
+      const savedBytes = Math.max(0, beforeBytes - afterBytes);
+
+      if (!silent) {
+        this.notify();
+      }
+      return { success: true, optimizedCount, savedBytes, beforeBytes, afterBytes };
     }
   }
 

@@ -283,6 +283,65 @@ window.AniVault = window.AniVault || {};
         onApply({ sort: selectedSort, genre: selectedGenre, format: checkedFormat });
       };
     }
+
+    /**
+     * Comprime y redimensiona una imagen (File o DataURL) a WebP (con fallback JPEG)
+     * para minimizar al máximo el peso en Base de Datos y localStorage.
+     */
+    compressImage(source, { maxDimension = 480, quality = 0.78, skipUnderBytes = 40000 } = {}) {
+      return new Promise((resolve) => {
+        if (!source) {
+          resolve('');
+          return;
+        }
+
+        const processDataUrl = (rawDataUrl) => {
+          if (typeof rawDataUrl !== 'string') {
+            resolve('');
+            return;
+          }
+          // Si es URL externa o un DataURL ya muy ligero, no recomprimir
+          if (!rawDataUrl.startsWith('data:image/') || rawDataUrl.length <= skipUnderBytes) {
+            resolve(rawDataUrl);
+            return;
+          }
+
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const scale = Math.min(1, maxDimension / Math.max(img.width || 1, img.height || 1));
+              const w = Math.max(1, Math.round((img.width || maxDimension) * scale));
+              const h = Math.max(1, Math.round((img.height || maxDimension) * scale));
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+
+              let out = canvas.toDataURL('image/webp', quality);
+              if (!out || !out.startsWith('data:image/webp')) {
+                out = canvas.toDataURL('image/jpeg', quality);
+              }
+              resolve(out.length < rawDataUrl.length ? out : rawDataUrl);
+            } catch (_e) {
+              resolve(rawDataUrl);
+            }
+          };
+          img.onerror = () => resolve(rawDataUrl);
+          img.src = rawDataUrl;
+        };
+
+        if (typeof source === 'string') {
+          processDataUrl(source);
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = (event) => processDataUrl(event.target.result);
+        reader.onerror = () => resolve('');
+        reader.readAsDataURL(source);
+      });
+    }
   }
 
   window.AniVault.ui = new UIService();

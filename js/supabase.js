@@ -301,7 +301,8 @@ window.AniVault = window.AniVault || {};
           genres: anime.genres || '',
           status: anime.status || 'airing',
           cover_url: anime.coverUrl || '',
-          banner_url: anime.bannerUrl || '',
+          // No duplicar banner_url si coincide con cover_url (detailView usa coverUrl como respaldo)
+          banner_url: (anime.bannerUrl && anime.bannerUrl !== anime.coverUrl) ? anime.bannerUrl : '',
           seasons: anime.seasons || [],
           movies: anime.movies || [],
           rating: anime.rating || 0,
@@ -371,7 +372,7 @@ window.AniVault = window.AniVault || {};
           genres: a.genres || '',
           status: a.status || 'airing',
           cover_url: a.coverUrl || '',
-          banner_url: a.bannerUrl || '',
+          banner_url: (a.bannerUrl && a.bannerUrl !== a.coverUrl) ? a.bannerUrl : '',
           seasons: a.seasons || [],
           movies: a.movies || [],
           rating: a.rating || 0,

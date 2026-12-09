@@ -164,14 +164,17 @@ window.AniVault.views = window.AniVault.views || {};
       if (dropZone && fileInput) {
         dropZone.onclick = () => fileInput.click();
 
-        fileInput.onchange = (e) => {
-          const file = e.target.files?.[0];
-          if (file) {
-            const reader = new FileReader();
-            reader.onload = (event) => applyImage(event.target.result);
-            reader.readAsDataURL(file);
-          }
+        const handleCoverFile = async (file) => {
+          if (!file) return;
+          const compressed = await window.AniVault.ui.compressImage(file, {
+            maxDimension: 480,
+            quality: 0.78,
+            skipUnderBytes: 30000
+          });
+          if (compressed) applyImage(compressed);
         };
+
+        fileInput.onchange = (e) => handleCoverFile(e.target.files?.[0]);
 
         // Drag and Drop
         dropZone.ondragover = (e) => {
@@ -184,12 +187,7 @@ window.AniVault.views = window.AniVault.views || {};
         dropZone.ondrop = (e) => {
           e.preventDefault();
           dropZone.classList.remove('border-primary');
-          const file = e.dataTransfer.files?.[0];
-          if (file) {
-            const reader = new FileReader();
-            reader.onload = (event) => applyImage(event.target.result);
-            reader.readAsDataURL(file);
-          }
+          handleCoverFile(e.dataTransfer.files?.[0]);
         };
       }
 
@@ -254,7 +252,7 @@ window.AniVault.views = window.AniVault.views || {};
           genres,
           status: this.selectedStatus,
           coverUrl: this.previewUrl || 'https://images.unsplash.com/photo-1578632767115-351597cf2477?w=600&q=80',
-          bannerUrl: this.previewUrl || 'https://images.unsplash.com/photo-1578632767115-351597cf2477?w=1200&q=80',
+          bannerUrl: '',
           totalEps,
           rating,
           notes,
