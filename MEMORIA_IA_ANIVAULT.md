@@ -2,7 +2,7 @@
 title: Memoria del Proyecto AniVault (Contexto para IA y Obsidian)
 project: AniVault
 repo_local: C:\proyectos\AniVault
-updated: 2026-12-09
+updated: 2026-12-15
 stack:
   - HTML5 / Tailwind CSS CDN / Material Symbols
   - Vanilla JavaScript (window.AniVault namespace, sin bundler ni Node en frontend)
@@ -39,11 +39,11 @@ Existen **dos remotos Git** configurados en `C:\proyectos\AniVault`:
 | `hugobusto` | `https://github.com/hugobusto/anivault.git` | **Repositorio conectado a Vercel** (cuenta `hugobusto`, `HugoBCDAM` añadido como colaborador). |
 
 > [!WARNING] Regla importante al hacer `git push`
-> Si solo se hace `git push origin main`, **Vercel no desplegará los cambios** porque Vercel está vinculado a `hugobusto/anivault.git`. Para desplegar en Vercel hay que hacer push a **`hugobusto main`** (y mantener `origin main` sincronizado).
+> **Hacer push ÚNICAMENTE a `hugobusto main`** (el repositorio conectado a Vercel), **NO** a `origin` (`HugoBCDAM/AniVault.git`), salvo que el usuario indique lo contrario.
 
-**Último estado local conocido (`2026-12-09`):**
-- Commit local más reciente: `1415b60` (`feat: creacion de rangos`, modificación de los 30 títulos en `js/seedData.js` por el usuario; pendiente de push si el usuario decide subirlo más adelante).
-- Último commit subido a ambos remotos (`origin` y `hugobusto`): `c1c43a5`.
+**Último estado del repositorio (`2026-12-15`):**
+- Último commit desplegado en `hugobusto/anivault` (`main`): `ad298bf` (`ui: quitar indicador de peso y compresion del perfil`).
+- Historial reciente en `hugobusto/main`: `e23d0b8` → `6aba3d5` → `ce1ee2b` → `3ecd1f6` → `f92ff20` → `ad298bf`.
 
 ---
 
@@ -125,12 +125,14 @@ C:\proyectos\AniVault\
    - Credenciales públicas embebidas en `supabase.js`, aislamiento por `user_id` en Supabase y `localStorage` segmentado (`anivault_library_v4_<uid>`).
    - `loginView.js` con pestañas Iniciar Sesión / Crear Cuenta, Google OAuth PKCE y guardia en `router.js`.
 7. **Avatar desde dispositivo y 30 Rangos Automáticos:**
-   - En `profileView.js`, pulsar la cámara abre el explorador de archivos en PC o galería/archivos en móvil (`<input type="file" accept="image/*">`), comprime a máx. `192px` WebP/JPEG y lo sincroniza con `user_settings`.
+   - En `profileView.js`, pulsar la cámara abre el explorador de archivos en PC o galería/archivos en móvil (`<input type="file" accept="image/*">`), comprime a máx. `160px` WebP (`0.72`) y lo sincroniza con `user_settings`.
    - `OTAKU_RANKS` en `js/seedData.js` define **30 rangos progresivos** según el número de animes guardados (`Humano` con 0 hasta `Dios del Anime` con 550+, ampliable añadiendo filas). El rango es de solo lectura y no se puede editar manualmente.
-8. **Optimización de almacenamiento en Base de Datos (`ui.js`, `addView.js`, `store.js`, `supabase.js`, `profileView.js`):**
-   - `ui.compressImage()` comprime y redimensiona carátulas (máx. `480px`, WebP `0.78`) y avatares (máx. `192px`, WebP `0.78`), reduciendo imágenes de varios MB a ~15–30 KB.
+8. **Optimización automática y permanente en Base de Datos (`ui.js`, `addView.js`, `store.js`, `supabase.js`, `profileView.js`):**
+   - `ui.compressImage()` comprime y redimensiona carátulas (máx. `360px`, WebP `0.72`, skip `< 20 KB`) y avatares (máx. `160px`, WebP `0.72`, skip `< 15 KB`), reduciendo imágenes de varios MB a ~8–18 KB.
    - Se eliminó la duplicación de `coverUrl` en `bannerUrl` / `banner_url` (`detailView.js` ya usa `coverUrl` como respaldo).
-   - `store.optimizeDatabaseStorage()` comprime automáticamente registros antiguos pesados y cuenta con botón manual **Optimizar espacio en Base de Datos** en `profileView.js`.
+   - `store.sanitizeMediaPayload()` se ejecuta automáticamente en cada `addAnime()`, `updateAnime()` e `importBackup()`, y `store.optimizeDatabaseStorage({ silent: true })` se dispara en segundo plano si `syncWithSupabaseBackground()` o `importBackup()` detectan registros pesados antiguos (corrigiendo también el orden de comprobación `origCover` antes de comprimir).
+   - No hay botón manual ni indicador de peso en `profileView.js` (eliminados en `f92ff20` / `ad298bf` por petición del usuario).
+   - **Nota sobre PostgreSQL en Supabase:** Una BD vacía en Supabase ya pesa ~35–42 MB por tablas base del sistema (`auth`, `storage`, extensiones). Las actualizaciones/borrados antiguos pueden dejar *dead tuples* hasta ejecutar `VACUUM FULL public.animes; VACUUM FULL public.user_settings;` una vez, y en adelante `autovacuum` de PostgreSQL gestiona el espacio automáticamente.
 
 ---
 
@@ -138,5 +140,5 @@ C:\proyectos\AniVault\
 
 1. **Antes de editar:** Lee `js/store.js`, `js/supabase.js` y la vista concreta en `js/views/` que vayas a tocar. Respeta el patrón `window.AniVault.*` sin introducir `import`/`export` en el cliente.
 2. **Al modificar scripts o estilos:** Incrementa el parámetro `?v=...` en `index.html` para evitar problemas de caché en móviles/navegadores.
-3. **Al desplegar:** Verifica sintaxis JS (llaves y paréntesis balanceados), no metas claves `sb_secret_` en archivos públicos, y haz push a **`origin main`** y **`hugobusto main`** (si el usuario pide desplegar).
+3. **Al desplegar:** Verifica sintaxis JS (llaves y paréntesis balanceados), no metas claves `sb_secret_` en archivos públicos, y haz push **únicamente a `hugobusto main`** (salvo que el usuario pida otra cosa).
 4. **Si amplías los rangos:** Edita `OTAKU_RANKS` en `js/seedData.js` manteniendo el orden ascendente por `minAnimes`.
