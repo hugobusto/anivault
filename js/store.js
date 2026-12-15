@@ -559,10 +559,10 @@ window.AniVault = window.AniVault || {};
     }
 
     hasHeavyMedia() {
-      const heavyAvatar = typeof this.user?.avatarUrl === 'string' && this.user.avatarUrl.startsWith('data:image/') && this.user.avatarUrl.length > 35000;
+      const heavyAvatar = typeof this.user?.avatarUrl === 'string' && this.user.avatarUrl.startsWith('data:image/') && this.user.avatarUrl.length > 20000;
       const heavyAnime = (this.animes || []).some(a =>
-        (typeof a.coverUrl === 'string' && a.coverUrl.startsWith('data:image/') && a.coverUrl.length > 45000) ||
-        (typeof a.bannerUrl === 'string' && a.bannerUrl && (a.bannerUrl === a.coverUrl || (a.bannerUrl.startsWith('data:image/') && a.bannerUrl.length > 45000)))
+        (typeof a.coverUrl === 'string' && a.coverUrl.startsWith('data:image/') && a.coverUrl.length > 25000) ||
+        (typeof a.bannerUrl === 'string' && a.bannerUrl && (a.bannerUrl === a.coverUrl || (a.bannerUrl.startsWith('data:image/') && a.bannerUrl.length > 25000)))
       );
       return heavyAvatar || heavyAnime;
     }
@@ -581,25 +581,27 @@ window.AniVault = window.AniVault || {};
       for (let i = 0; i < this.animes.length; i++) {
         const anime = this.animes[i];
         let changed = false;
+        const origCover = anime.coverUrl;
 
-        if (typeof anime.coverUrl === 'string' && anime.coverUrl.startsWith('data:image/') && anime.coverUrl.length > 45000) {
-          const compressed = await ui.compressImage(anime.coverUrl, { maxDimension: 480, quality: 0.78, skipUnderBytes: 35000 });
+        // Primero eliminar bannerUrl si estaba duplicado con la carátula original
+        if (anime.bannerUrl && anime.bannerUrl === origCover) {
+          anime.bannerUrl = '';
+          changed = true;
+        }
+
+        if (typeof anime.coverUrl === 'string' && anime.coverUrl.startsWith('data:image/') && anime.coverUrl.length > 25000) {
+          const compressed = await ui.compressImage(anime.coverUrl, { maxDimension: 360, quality: 0.72, skipUnderBytes: 20000 });
           if (compressed && compressed.length < anime.coverUrl.length) {
             anime.coverUrl = compressed;
             changed = true;
           }
         }
 
-        if (anime.bannerUrl) {
-          if (anime.bannerUrl === anime.coverUrl) {
-            anime.bannerUrl = '';
+        if (anime.bannerUrl && anime.bannerUrl.startsWith('data:image/') && anime.bannerUrl.length > 25000) {
+          const compressedBanner = await ui.compressImage(anime.bannerUrl, { maxDimension: 360, quality: 0.72, skipUnderBytes: 20000 });
+          if (compressedBanner && compressedBanner.length < anime.bannerUrl.length) {
+            anime.bannerUrl = compressedBanner;
             changed = true;
-          } else if (anime.bannerUrl.startsWith('data:image/') && anime.bannerUrl.length > 45000) {
-            const compressedBanner = await ui.compressImage(anime.bannerUrl, { maxDimension: 480, quality: 0.78, skipUnderBytes: 35000 });
-            if (compressedBanner && compressedBanner.length < anime.bannerUrl.length) {
-              anime.bannerUrl = compressedBanner;
-              changed = true;
-            }
           }
         }
 
@@ -609,8 +611,8 @@ window.AniVault = window.AniVault || {};
         }
       }
 
-      if (typeof this.user?.avatarUrl === 'string' && this.user.avatarUrl.startsWith('data:image/') && this.user.avatarUrl.length > 35000) {
-        const compressedAvatar = await ui.compressImage(this.user.avatarUrl, { maxDimension: 192, quality: 0.78, skipUnderBytes: 25000 });
+      if (typeof this.user?.avatarUrl === 'string' && this.user.avatarUrl.startsWith('data:image/') && this.user.avatarUrl.length > 20000) {
+        const compressedAvatar = await ui.compressImage(this.user.avatarUrl, { maxDimension: 160, quality: 0.72, skipUnderBytes: 15000 });
         if (compressedAvatar && compressedAvatar.length < this.user.avatarUrl.length) {
           this.user.avatarUrl = compressedAvatar;
           optimizedCount++;

@@ -167,9 +167,9 @@ window.AniVault.views = window.AniVault.views || {};
         const handleCoverFile = async (file) => {
           if (!file) return;
           const compressed = await window.AniVault.ui.compressImage(file, {
-            maxDimension: 480,
-            quality: 0.78,
-            skipUnderBytes: 30000
+            maxDimension: 360,
+            quality: 0.72,
+            skipUnderBytes: 20000
           });
           if (compressed) applyImage(compressed);
         };

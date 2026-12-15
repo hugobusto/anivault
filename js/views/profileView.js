@@ -251,9 +251,9 @@ window.AniVault.views = window.AniVault.views || {};
           if (!file) return;
 
           const compressedUrl = await window.AniVault.ui.compressImage(file, {
-            maxDimension: 192,
-            quality: 0.78,
-            skipUnderBytes: 25000
+            maxDimension: 160,
+            quality: 0.72,
+            skipUnderBytes: 15000
           });
           if (compressedUrl) {
             store.updateUser({ avatarUrl: compressedUrl });
