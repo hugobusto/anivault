@@ -127,10 +127,13 @@ window.AniVault.views = window.AniVault.views || {};
                   <span>Descargar nube a este dispositivo (actualizar local)</span>
                 </button>
 
-                <button id="btn-optimize-db-storage" class="w-full py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-primary text-xs font-bold transition-all flex items-center justify-center gap-1.5 border border-primary/20 shadow-sm">
-                  <span class="material-symbols-outlined text-[16px]">compress</span>
-                  <span>Optimizar espacio en Base de Datos (${store.getEstimatedStorageStats().label})</span>
-                </button>
+                <div class="w-full py-2 px-3 rounded-xl bg-surface-container/60 text-[11px] text-on-surface-variant flex items-center justify-between border border-white/5">
+                  <span class="flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[15px] text-tertiary">auto_awesome</span>
+                    <span>Compresión automática WebP activa</span>
+                  </span>
+                  <span class="font-mono font-bold text-primary">${store.getEstimatedStorageStats().label}</span>
+                </div>
               </div>
             ` : `
               <p class="text-xs text-on-surface-variant leading-relaxed">
@@ -356,25 +359,6 @@ window.AniVault.views = window.AniVault.views || {};
           } else {
             window.AniVault.ui.showToast('Error al descargar: ' + ((res && res.message) || ''), 'error');
           }
-        };
-      }
-
-      // Optimizar peso de imágenes y registros en Supabase
-      const optimizeDbBtn = container.querySelector('#btn-optimize-db-storage');
-      if (optimizeDbBtn) {
-        optimizeDbBtn.onclick = async () => {
-          optimizeDbBtn.disabled = true;
-          optimizeDbBtn.innerHTML = '<span class="material-symbols-outlined text-[16px] animate-spin">compress</span> Optimizando imágenes...';
-          const res = await store.optimizeDatabaseStorage();
-          if (res.optimizedCount > 0) {
-            const savedText = res.savedBytes >= 1048576
-              ? `${(res.savedBytes / 1048576).toFixed(2)} MB`
-              : `${Math.max(1, Math.round(res.savedBytes / 1024))} KB`;
-            window.AniVault.ui.showToast(`✅ Optimizados ${res.optimizedCount} elementos (-${savedText} ahorrados)`, 'success');
-          } else {
-            window.AniVault.ui.showToast('Tu base de datos ya está completamente optimizada ✨', 'info');
-          }
-          this.render(container);
         };
       }
 

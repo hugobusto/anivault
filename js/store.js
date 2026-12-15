@@ -231,9 +231,29 @@ window.AniVault = window.AniVault || {};
       return this.animes.find(a => a.id === id);
     }
 
+    async sanitizeMediaPayload(target) {
+      const ui = window.AniVault.ui;
+      if (!target || typeof target !== 'object') return target;
+
+      const origCover = target.coverUrl;
+      if (target.bannerUrl && target.bannerUrl === origCover) {
+        target.bannerUrl = '';
+      }
+
+      if (ui && typeof ui.compressImage === 'function') {
+        if (typeof target.coverUrl === 'string' && target.coverUrl.startsWith('data:image/') && target.coverUrl.length > 25000) {
+          target.coverUrl = await ui.compressImage(target.coverUrl, { maxDimension: 360, quality: 0.72, skipUnderBytes: 20000 });
+        }
+        if (typeof target.bannerUrl === 'string' && target.bannerUrl.startsWith('data:image/') && target.bannerUrl.length > 25000) {
+          target.bannerUrl = await ui.compressImage(target.bannerUrl, { maxDimension: 360, quality: 0.72, skipUnderBytes: 20000 });
+        }
+      }
+      return target;
+    }
+
     async addAnime(animeData) {
       const id = animeData.id || (animeData.title || 'anime').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || `anime-${Date.now()}`;
-      const newAnime = {
+      const newAnime = await this.sanitizeMediaPayload({
         id,
         title: animeData.title,
         altTitle: animeData.altTitle || '',
@@ -251,7 +271,7 @@ window.AniVault = window.AniVault || {};
         movies: animeData.movies || [],
         ovasCount: Number(animeData.ovasCount) || 0,
         updatedAt: new Date().toISOString()
-      };
+      });
 
       this.animes.unshift(newAnime);
       this.saveLocal();
@@ -268,9 +288,14 @@ window.AniVault = window.AniVault || {};
       const index = this.animes.findIndex(a => a.id === id);
       if (index === -1) return null;
 
+      const cleanPatch = { ...(patch || {}) };
+      if (cleanPatch.coverUrl || cleanPatch.bannerUrl) {
+        await this.sanitizeMediaPayload(cleanPatch);
+      }
+
       this.animes[index] = {
         ...this.animes[index],
-        ...patch,
+        ...cleanPatch,
         updatedAt: new Date().toISOString()
       };
 
@@ -513,9 +538,13 @@ window.AniVault = window.AniVault || {};
             this.user = { ...(seed.DEFAULT_USER || {}), ...data.user };
           }
           this.saveLocal();
-          const supabase = window.AniVault.supabaseService;
-          if (supabase && supabase.isAuthenticated()) {
-            supabase.syncAll(this.animes);
+          if (this.hasHeavyMedia()) {
+            this.optimizeDatabaseStorage({ silent: true });
+          } else {
+            const supabase = window.AniVault.supabaseService;
+            if (supabase && supabase.isAuthenticated()) {
+              supabase.syncAll(this.animes);
+            }
           }
           return { success: true, count: this.animes.length };
         }
