@@ -126,14 +126,6 @@ window.AniVault.views = window.AniVault.views || {};
                   <span class="material-symbols-outlined text-[16px]">cloud_download</span>
                   <span>Descargar nube a este dispositivo (actualizar local)</span>
                 </button>
-
-                <div class="w-full py-2 px-3 rounded-xl bg-surface-container/60 text-[11px] text-on-surface-variant flex items-center justify-between border border-white/5">
-                  <span class="flex items-center gap-1.5">
-                    <span class="material-symbols-outlined text-[15px] text-tertiary">auto_awesome</span>
-                    <span>Compresión automática WebP activa</span>
-                  </span>
-                  <span class="font-mono font-bold text-primary">${store.getEstimatedStorageStats().label}</span>
-                </div>
               </div>
             ` : `
               <p class="text-xs text-on-surface-variant leading-relaxed">
