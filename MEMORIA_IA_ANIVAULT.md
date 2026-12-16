@@ -2,12 +2,12 @@
 title: Memoria del Proyecto AniVault (Contexto para IA y Obsidian)
 project: AniVault
 repo_local: C:\proyectos\AniVault
-updated: 2026-12-15
+updated: 2026-12-16
 stack:
   - HTML5 / Tailwind CSS CDN / Material Symbols
   - Vanilla JavaScript (window.AniVault namespace, sin bundler ni Node en frontend)
   - Supabase (PostgreSQL + Auth Google/Email + RLS por user_id)
-  - Vercel (Hosting gratuito *.vercel.app + Serverless /api/telegram)
+  - Vercel (Hosting gratuito *.vercel.app)
   - PWA (manifest.webmanifest + sw.js Network-First)
 ---
 
@@ -23,7 +23,7 @@ stack:
 - **Infraestructura coste cero (sin comprar dominio):**
   - **Hosting:** Vercel (`*.vercel.app`).
   - **Base de datos y autenticación:** Supabase (PostgreSQL + Supabase Auth).
-  - **Bot opcional:** Telegram Bot (`api/telegram.js` para webhook en Vercel y `bot/local_telegram_bot.js` para router/PC con long-polling).
+  - *(Nota: el antiguo bot de Telegram fue **eliminado por completo** a petición del usuario el `2026-12-16`).*
 - **Sin datos de ejemplo:** La aplicación arranca completamente vacía (`SEED_ANIMES: []`) para que cada usuario añada sus animes manualmente.
 - **Sin dependencias Node.js en frontend:** En el equipo de desarrollo no había `node`/`npm` en el `PATH`, y además se evitó ES6 `import`/`export` en el navegador para que funcione tanto en servidor (`https://...vercel.app`, `start.bat`) como abriendo `index.html` directamente sin errores CORS. Todo el código cliente cuelga del namespace global `window.AniVault`.
 
@@ -41,9 +41,9 @@ Existen **dos remotos Git** configurados en `C:\proyectos\AniVault`:
 > [!WARNING] Regla importante al hacer `git push`
 > **Hacer push ÚNICAMENTE a `hugobusto main`** (el repositorio conectado a Vercel), **NO** a `origin` (`HugoBCDAM/AniVault.git`), salvo que el usuario indique lo contrario.
 
-**Último estado del repositorio (`2026-12-15`):**
-- Último commit desplegado en `hugobusto/anivault` (`main`): `ad298bf` (`ui: quitar indicador de peso y compresion del perfil`).
-- Historial reciente en `hugobusto/main`: `e23d0b8` → `6aba3d5` → `ce1ee2b` → `3ecd1f6` → `f92ff20` → `ad298bf`.
+**Último estado del repositorio (`2026-12-16`):**
+- Último commit desplegado en `hugobusto/anivault` (`main`): `5dbc5ec` (`feat: quitar Telegram, añadir estadisticas, progreso franquicia y creacion completa de temporadas/pelis/OVAs`).
+- Historial reciente en `hugobusto/main`: `ad298bf` → `560b6cb` → `bc11115` → `aa19db9` → `5dbc5ec`.
 
 ---
 
@@ -134,11 +134,21 @@ C:\proyectos\AniVault\
    - No hay botón manual ni indicador de peso en `profileView.js` (eliminados en `f92ff20` / `ad298bf` por petición del usuario).
    - **Nota sobre PostgreSQL en Supabase:** Una BD vacía en Supabase ya pesa ~35–42 MB por tablas base del sistema (`auth`, `storage`, extensiones). Las actualizaciones/borrados antiguos pueden dejar *dead tuples* hasta ejecutar `VACUUM FULL public.animes; VACUUM FULL public.user_settings;` una vez, y en adelante `autovacuum` de PostgreSQL gestiona el espacio automáticamente.
 
+9. **Rediseño Washi & Cobalt Editorial + Modo Claro/Oscuro en cajas (`bc11115`, `aa19db9`):**
+   - Aplicado el diseño **Washi & Cobalt Editorial** en toda la aplicación (fondo `#fbf8fc`, tarjetas blancas con `border-[1.5px] border-[#18181B]` y sombras duras `shadow-[2px_3px_0px_#18181B]`, azul cobalto `#1D4ED8`, fuente `Outfit`), eliminando el botón flotante `+ Añadir Anime` de `libraryView.js`.
+   - Añadido botón de cambio de tema Claro/Oscuro (`#header-theme-btn`) en `index.html` y `app.js` con persistencia en `localStorage` (`anivault_theme`), manteniendo la estética en cajas también en modo oscuro (`html.dark` en `css/styles.css`, fondo `#0f111a`, cajas `#181b26`, bordes `#4b5268`, sombras `#05060a`).
+10. **Eliminación de Telegram + Estadísticas + Progreso Franquicia + Creación Avanzada (`5dbc5ec`):**
+   - Eliminados `api/telegram.js`, `bot/local_telegram_bot.js`, rewrite `/api/telegram` en `vercel.json`, píldora `Bot` del header y sección Telegram de `profileView.js`.
+   - **Perfil (`profileView.js` + `store.js`):** Añadida sección **Estadísticas de Colección** (`totalAnimes`, `totalSeasons`, `totalEpisodesWatched`, `totalHours`, `topGenre` + `topGenrePercent`) y **Gestión y Exportación** en filas de caja (Exportar JSON, Importar JSON, Vaciar biblioteca).
+   - **Detalle (`detailView.js`):** Añadida tarjeta reactiva **Progreso de la Franquicia** (`% Global`, `Temporadas`, `Películas`, `OVAs`, `Episodios`) arriba de Temporadas, y movido el botón **Añadir Nueva Temporada** debajo de la tarjeta de episodios.
+   - **Añadir (`addView.js`):** Selector **Anime (Serie)** vs **Película**, constructor de **Temporadas** integrado (nombre, stepper `-`/`+`, total capítulos, `+ Añadir otra temporada`) y constructor de **Películas y OVAs** (`+ Película`, `+ OVA` con selector de tipo) desde la propia creación.
+
 ---
 
 ## 6. Guía Rápida para Futuras IAs
 
-1. **Antes de editar:** Lee `js/store.js`, `js/supabase.js` y la vista concreta en `js/views/` que vayas a tocar. Respeta el patrón `window.AniVault.*` sin introducir `import`/`export` en el cliente.
-2. **Al modificar scripts o estilos:** Incrementa el parámetro `?v=...` en `index.html` para evitar problemas de caché en móviles/navegadores.
-3. **Al desplegar:** Verifica sintaxis JS (llaves y paréntesis balanceados), no metas claves `sb_secret_` en archivos públicos, y haz push **únicamente a `hugobusto main`** (salvo que el usuario pida otra cosa).
-4. **Si amplías los rangos:** Edita `OTAKU_RANKS` en `js/seedData.js` manteniendo el orden ascendente por `minAnimes`.
+1. **REGLA PERMANENTE — Actualizar esta memoria automáticamente:** Después de realizar cualquier cambio, mejora o corrección en el proyecto, **actualiza siempre este archivo (`MEMORIA_IA_ANIVAULT.md`)** automáticamente sin necesidad de que el usuario te lo pida.
+2. **Antes de editar:** Lee `js/store.js`, `js/supabase.js` y la vista concreta en `js/views/` que vayas a tocar. Respeta el patrón `window.AniVault.*` sin introducir `import`/`export` en el cliente.
+3. **Al modificar scripts o estilos:** Incrementa el parámetro `?v=...` en `index.html` para evitar problemas de caché en móviles/navegadores.
+4. **Al desplegar:** Verifica sintaxis JS (llaves y paréntesis balanceados), no metas claves `sb_secret_` en archivos públicos, y haz push **únicamente a `hugobusto main`** (salvo que el usuario pida otra cosa).
+5. **Si amplías los rangos:** Edita `OTAKU_RANKS` en `js/seedData.js` manteniendo el orden ascendente por `minAnimes`.
