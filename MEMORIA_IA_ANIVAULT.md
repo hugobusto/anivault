@@ -141,7 +141,7 @@ C:\proyectos\AniVault\
    - Eliminados `api/telegram.js`, `bot/local_telegram_bot.js`, rewrite `/api/telegram` en `vercel.json`, píldora `Bot` del header y sección Telegram de `profileView.js`.
    - **Perfil (`profileView.js` + `store.js`):** Añadida sección **Estadísticas de Colección** (`totalAnimes`, `totalSeasons`, `totalEpisodesWatched`, `totalHours`, `topGenre` + `topGenrePercent`) y **Gestión y Exportación** en filas de caja (Exportar JSON, Importar JSON, Vaciar biblioteca).
    - **Detalle (`detailView.js`):** Añadida tarjeta reactiva **Progreso de la Franquicia** (`% Global`, `Temporadas`, `Películas`, `OVAs`, `Episodios`) arriba de Temporadas, y movido el botón **Añadir Nueva Temporada** debajo de la tarjeta de episodios.
-   - **Añadir (`addView.js`):** Selector **Anime (Serie)** vs **Película**, constructor de **Temporadas** integrado (nombre, stepper `-`/`+`, total capítulos, `+ Añadir otra temporada`) y constructor de **Películas y OVAs** (`+ Película`, `+ OVA` con selector de tipo) desde la propia creación.
+   - **Añadir (`addView.js`):** Selector **Anime (Serie)** vs **Película**. En modo **Anime (Serie)** muestra constructor de **Temporadas** (nombre, stepper `-`/`+`, total capítulos, `+ Añadir otra temporada`) y de **Películas y OVAs** (botones `+ Película` y `+ OVA` con selector de tipo); al elegir **Película** oculta ambas secciones para crearla directamente como película independiente.
 
 ---
 

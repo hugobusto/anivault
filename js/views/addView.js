@@ -155,8 +155,8 @@ window.AniVault.views = window.AniVault.views || {};
               </button>
             </div>
 
-            <!-- Películas y OVAs Builder (siempre disponible al crear) -->
-            <div class="flex flex-col gap-2.5">
+            <!-- Películas y OVAs Builder (solo visible cuando es Anime/Serie) -->
+            <div id="add-extras-section" class="flex flex-col gap-2.5">
               <div class="flex items-center justify-between">
                 <h3 class="font-display font-bold text-sm text-[#18181B] flex items-center gap-1.5">
                   <span class="material-symbols-outlined text-[#059669] text-[18px]">movie</span>
@@ -172,11 +172,11 @@ window.AniVault.views = window.AniVault.views || {};
               <div class="grid grid-cols-2 gap-2">
                 <button id="btn-add-draft-movie" type="button" class="py-2.5 px-3 rounded-xl bg-white hover:bg-surface-container-low text-[#1D4ED8] text-xs font-bold border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all flex items-center justify-center gap-1.5">
                   <span class="material-symbols-outlined text-[17px]">add</span>
-                  <span>+ Película</span>
+                  <span>Película</span>
                 </button>
                 <button id="btn-add-draft-ova" type="button" class="py-2.5 px-3 rounded-xl bg-white hover:bg-surface-container-low text-[#1D4ED8] text-xs font-bold border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all flex items-center justify-center gap-1.5">
                   <span class="material-symbols-outlined text-[17px]">add</span>
-                  <span>+ OVA</span>
+                  <span>OVA</span>
                 </button>
               </div>
             </div>
@@ -402,6 +402,7 @@ window.AniVault.views = window.AniVault.views || {};
 
       // Tipo de Entrada: Anime (Serie) vs Película
       const seasonsSection = container.querySelector('#add-seasons-section');
+      const extrasSection = container.querySelector('#add-extras-section');
       container.querySelectorAll('.entry-type-btn').forEach(btn => {
         btn.onclick = () => {
           this.entryType = btn.getAttribute('data-entry-type') === 'movie' ? 'movie' : 'series';
@@ -413,6 +414,9 @@ window.AniVault.views = window.AniVault.views || {};
           });
           if (seasonsSection) {
             seasonsSection.classList.toggle('hidden', this.entryType === 'movie');
+          }
+          if (extrasSection) {
+            extrasSection.classList.toggle('hidden', this.entryType === 'movie');
           }
         };
       });
