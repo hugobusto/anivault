@@ -6,6 +6,38 @@
 window.AniVault = window.AniVault || {};
 
 (function () {
+  function initTheme() {
+    const applyTheme = (theme) => {
+      const isDark = theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.documentElement.classList.toggle('light', !isDark);
+
+      const icon = document.getElementById('header-theme-icon');
+      if (icon) {
+        icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      }
+
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) {
+        metaTheme.setAttribute('content', isDark ? '#0f111a' : '#fbf8fc');
+      }
+    };
+
+    const current = localStorage.getItem('anivault_theme') === 'dark' ? 'dark' : 'light';
+    applyTheme(current);
+
+    window.AniVault.toggleTheme = () => {
+      const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+      localStorage.setItem('anivault_theme', next);
+      applyTheme(next);
+    };
+
+    const themeBtn = document.getElementById('header-theme-btn');
+    if (themeBtn) {
+      themeBtn.onclick = () => window.AniVault.toggleTheme();
+    }
+  }
+
   function updateHeaderTelemetry() {
     const syncBtn = document.getElementById('header-sync-btn');
     const syncIcon = document.getElementById('header-sync-icon');
@@ -153,6 +185,7 @@ window.AniVault = window.AniVault || {};
     const supabase = window.AniVault.supabaseService;
     const store = window.AniVault.store;
 
+    initTheme();
     initPWA();
 
     // 1. Recuperar sesión activa (Email o Google PKCE) antes de montar rutas

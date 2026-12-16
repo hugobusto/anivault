@@ -123,3 +123,162 @@
 .toast-exit {
   animation: toastOut 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+/* =========================================================
+   Dark Boxed Editorial Mode (html.dark)
+   Mantiene exactamente el diseño de cajas con bordes y sombras duras
+   ========================================================= */
+html.dark,
+html.dark body {
+  background-color: #0f111a !important;
+  color: #f1f5f9 !important;
+}
+
+html.dark .glass-header {
+  background: rgba(15, 17, 26, 0.92);
+  border-bottom: 1.5px solid #4b5268;
+}
+
+html.dark .glass-nav {
+  background: rgba(15, 17, 26, 0.96);
+  border-top: 1.5px solid #4b5268;
+}
+
+html.dark .editorial-card,
+html.dark .bg-white,
+html.dark .bg-surface-container-lowest {
+  background-color: #181b26 !important;
+}
+
+html.dark .bg-surface,
+html.dark .bg-\[\#fbf8fc\] {
+  background-color: #0f111a !important;
+}
+
+html.dark .bg-surface-container-low,
+html.dark .bg-surface-container {
+  background-color: #131620 !important;
+}
+
+html.dark .bg-surface-container-high,
+html.dark .bg-surface-container-highest {
+  background-color: #212536 !important;
+}
+
+html.dark .hover\:bg-surface-container-low:hover,
+html.dark .hover\:bg-surface-container:hover {
+  background-color: #202434 !important;
+}
+
+/* Mantener botones primarios cobalto vivos */
+html.dark .bg-\[\#1D4ED8\] {
+  background-color: #1D4ED8 !important;
+  color: #ffffff !important;
+}
+
+html.dark .bg-\[\#1D4ED8\] * {
+  color: #ffffff;
+}
+
+/* Bordes de caja definidos en oscuro */
+html.dark .border-\[\#18181B\],
+html.dark .border-b-\[1\.5px\] {
+  border-color: #4b5268 !important;
+}
+
+html.dark .border-\[\#18181B\]\/15,
+html.dark .border-\[\#18181B\]\/20,
+html.dark .border-\[\#18181B\]\/30 {
+  border-color: rgba(148, 163, 184, 0.25) !important;
+}
+
+/* Sombras duras estilo caja editorial */
+html.dark .shadow-\[2px_2px_0px_\#18181B\] {
+  box-shadow: 2px 2px 0px #05060a !important;
+}
+
+html.dark .shadow-\[2px_3px_0px_\#18181B\] {
+  box-shadow: 2px 3px 0px #05060a !important;
+}
+
+html.dark .shadow-\[3px_3px_0px_\#18181B\] {
+  box-shadow: 3px 3px 0px #05060a !important;
+}
+
+html.dark .shadow-\[3px_4px_0px_\#18181B\] {
+  box-shadow: 3px 4px 0px #05060a !important;
+}
+
+html.dark .shadow-\[4px_4px_0px_\#18181B\] {
+  box-shadow: 4px 4px 0px #05060a !important;
+}
+
+/* Tipografía legible en modo oscuro */
+html.dark .text-\[\#18181B\],
+html.dark .text-on-surface {
+  color: #f1f5f9 !important;
+}
+
+html.dark .text-on-surface-variant {
+  color: #a1a8bd !important;
+}
+
+html.dark .text-outline {
+  color: #8b93ab !important;
+}
+
+html.dark .text-\[\#1D4ED8\] {
+  color: #60a5fa !important;
+}
+
+html.dark .text-\[\#059669\],
+html.dark .text-\[\#004f35\] {
+  color: #34d399 !important;
+}
+
+html.dark .text-\[\#B45309\],
+html.dark .text-\[\#904d00\] {
+  color: #fbbf24 !important;
+}
+
+html.dark .text-\[\#BA1A1A\] {
+  color: #f87171 !important;
+}
+
+/* Fondos suaves de badges en oscuro */
+html.dark .bg-\[\#EFF6FF\] {
+  background-color: rgba(37, 99, 235, 0.22) !important;
+}
+
+html.dark .bg-\[\#ECFDF5\] {
+  background-color: rgba(5, 150, 105, 0.2) !important;
+}
+
+html.dark .bg-\[\#FEF3C7\] {
+  background-color: rgba(245, 158, 11, 0.2) !important;
+}
+
+html.dark .bg-\[\#FEE2E2\],
+html.dark .bg-\[\#FEE2E2\]\/60 {
+  background-color: rgba(186, 26, 26, 0.25) !important;
+}
+
+/* Hero scrim en detalle para modo oscuro */
+html.dark .from-\[\#fbf8fc\] {
+  --tw-gradient-from: #0f111a var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgba(15, 17, 26, 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+html.dark .via-\[\#fbf8fc\]\/75 {
+  --tw-gradient-to: rgba(15, 17, 26, 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), rgba(15, 17, 26, 0.78) var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #0f111a;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #383e54;
+}

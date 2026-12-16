@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
   <title>AniVault - Gestor de Biblioteca Anime</title>
 
+  <!-- Aplicar tema guardado antes de pintar para evitar parpadeo -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('anivault_theme');
+      var theme = saved === 'dark' ? 'dark' : 'light';
+      document.documentElement.className = theme;
+    })();
+  </script>
+
   <!-- PWA Manifest & App Icons -->
   <link rel="manifest" href="manifest.webmanifest"/>
   <meta name="theme-color" content="#fbf8fc"/>
@@ -100,8 +109,13 @@
         </div>
       </a>
 
-      <!-- Quick Status Badges (Install + Supabase + Telegram + Avatar) -->
+      <!-- Quick Status Badges (Theme + Install + Supabase + Telegram + Avatar) -->
       <div class="flex items-center gap-2">
+        <!-- Light / Dark Theme Toggle -->
+        <button id="header-theme-btn" type="button" title="Cambiar entre fondo claro y oscuro" aria-label="Cambiar tema claro u oscuro" class="w-8 h-8 rounded-full bg-white hover:bg-surface-container-low text-[#18181B] flex items-center justify-center shrink-0 border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_#18181B] transition-all">
+          <span class="material-symbols-outlined text-[17px]" id="header-theme-icon">dark_mode</span>
+        </button>
+
         <!-- Install PWA App Pill -->
         <button id="header-install-btn" type="button" title="Instalar AniVault como aplicación en PC o móvil" class="flex items-center gap-1 bg-white hover:bg-surface-container-low text-primary-container px-2.5 py-1 rounded-full text-xs font-bold border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_#18181B] transition-all">
           <span class="material-symbols-outlined text-[15px]">install_desktop</span>
@@ -177,17 +191,17 @@
   <div id="toast-container" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-full max-w-sm px-4"></div>
 
   <!-- Universal Scripts: Sin Bloqueo CORS en file:// ni en Servidores HTTP -->
-  <script src="js/seedData.js?v=20261216"></script>
-  <script src="js/supabase.js?v=20261216"></script>
-  <script src="js/store.js?v=20261216"></script>
-  <script src="js/ui.js?v=20261216"></script>
-  <script src="js/views/libraryView.js?v=20261216"></script>
-  <script src="js/views/detailView.js?v=20261216"></script>
-  <script src="js/views/favoritesView.js?v=20261216"></script>
-  <script src="js/views/addView.js?v=20261216"></script>
-  <script src="js/views/profileView.js?v=20261216"></script>
-  <script src="js/views/loginView.js?v=20261216"></script>
-  <script src="js/router.js?v=20261216"></script>
-  <script src="js/app.js?v=20261216"></script>
+  <script src="js/seedData.js?v=20261216b"></script>
+  <script src="js/supabase.js?v=20261216b"></script>
+  <script src="js/store.js?v=20261216b"></script>
+  <script src="js/ui.js?v=20261216b"></script>
+  <script src="js/views/libraryView.js?v=20261216b"></script>
+  <script src="js/views/detailView.js?v=20261216b"></script>
+  <script src="js/views/favoritesView.js?v=20261216b"></script>
+  <script src="js/views/addView.js?v=20261216b"></script>
+  <script src="js/views/profileView.js?v=20261216b"></script>
+  <script src="js/views/loginView.js?v=20261216b"></script>
+  <script src="js/router.js?v=20261216b"></script>
+  <script src="js/app.js?v=20261216b"></script>
 </body>
 </html>
