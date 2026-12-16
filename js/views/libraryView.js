@@ -43,14 +43,14 @@ window.AniVault.views = window.AniVault.views || {};
         <div class="flex flex-col w-full gap-4 pb-12">
           
           <!-- Cloud Status Banner -->
-          <div class="flex items-center justify-between bg-surface-container-low px-4 py-2.5 rounded-xl border border-white/5 shadow-sm">
+          <div class="flex items-center justify-between bg-surface-container-lowest px-4 py-2.5 rounded-xl border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B]">
             <div class="flex items-center gap-2 min-w-0">
-              <span class="w-2.5 h-2.5 rounded-full ${isCloudConnected ? 'bg-tertiary shadow-[0_0_8px_rgba(78,222,163,0.8)]' : 'bg-secondary shadow-[0_0_8px_rgba(76,215,246,0.8)]'} animate-pulse shrink-0"></span>
-              <span class="text-xs text-on-surface-variant truncate">
+              <span class="w-2.5 h-2.5 rounded-full ${isCloudConnected ? 'bg-[#059669]' : 'bg-[#1D4ED8]'} animate-pulse shrink-0"></span>
+              <span class="text-xs font-semibold ${isCloudConnected ? 'text-[#059669]' : 'text-[#1D4ED8]'} truncate">
                 ${isCloudConnected ? `Sincronizado con Supabase Cloud (${formattedSync})` : `Modo Local Activo · Cambios guardados en navegador`}
               </span>
             </div>
-            <button id="btn-force-sync" title="Sincronizar ahora" class="flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors p-1.5 rounded-lg hover:bg-surface-container-high" type="button">
+            <button id="btn-force-sync" title="Sincronizar ahora" class="flex items-center justify-center text-[#18181B] bg-surface-container-low hover:bg-surface-container active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_#18181B] border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] rounded-lg transition-all p-1.5" type="button">
               <span class="material-symbols-outlined text-[18px]">sync</span>
             </button>
           </div>
@@ -60,54 +60,54 @@ window.AniVault.views = window.AniVault.views || {};
             <div class="flex items-center gap-2">
               <!-- Live Search Input -->
               <div class="relative flex-1 flex items-center">
-                <span class="material-symbols-outlined absolute left-3 text-[20px] text-on-surface-variant pointer-events-none">search</span>
-                <input id="library-search-input" value="${this.currentSearch}" class="w-full bg-surface-container pl-10 pr-10 py-2.5 rounded-xl text-xs md:text-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-high transition-all border border-white/5 shadow-inner" placeholder="Buscar anime por título, estudio o género..." type="text"/>
+                <span class="material-symbols-outlined absolute left-3 text-[20px] text-[#434655] pointer-events-none">search</span>
+                <input id="library-search-input" value="${this.currentSearch}" class="w-full bg-surface-container-lowest pl-10 pr-10 py-2.5 rounded-xl text-xs md:text-sm text-[#18181B] placeholder:text-outline border-[1.5px] border-[#18181B] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20 transition-all shadow-[2px_2px_0px_#18181B]" placeholder="Buscar anime por título, estudio o género..." type="text"/>
                 ${this.currentSearch ? `
-                  <button id="library-clear-search" class="absolute right-3 text-outline hover:text-on-surface" type="button">
+                  <button id="library-clear-search" class="absolute right-3 text-outline hover:text-[#18181B]" type="button">
                     <span class="material-symbols-outlined text-[18px]">cancel</span>
                   </button>
                 ` : ''}
               </div>
 
               <!-- Advanced Filters Button (Tune) -->
-              <button id="btn-advanced-filters" title="Filtros avanzados y ordenación" class="relative flex items-center justify-center w-11 h-11 bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary rounded-xl transition-all border border-white/5 shrink-0 shadow-sm active:scale-95" type="button">
+              <button id="btn-advanced-filters" title="Filtros avanzados y ordenación" class="relative flex items-center justify-center w-11 h-11 bg-surface-container-lowest hover:bg-surface-container-low text-[#18181B] rounded-xl transition-all border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] shrink-0 active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_#18181B]" type="button">
                 <span class="material-symbols-outlined text-[20px]">tune</span>
-                ${hasActiveAdvancedFilters ? `<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary animate-ping"></span>` : ''}
+                ${hasActiveAdvancedFilters ? `<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#1D4ED8] animate-ping"></span>` : ''}
               </button>
             </div>
 
             <!-- Status Quick Pills -->
-            <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
-              <button data-filter="all" class="filter-pill flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 transition-all ${this.currentFilter === 'all' ? 'bg-primary text-on-primary shadow-md' : 'bg-surface-container text-on-surface-variant hover:bg-surface-container-high'}">
+            <div class="flex items-center gap-2 overflow-x-auto pb-1.5 no-scrollbar">
+              <button data-filter="all" class="filter-pill flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold shrink-0 transition-all border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_#18181B] ${this.currentFilter === 'all' ? 'bg-[#1D4ED8] text-white' : 'bg-surface-container-lowest text-[#18181B] hover:bg-surface-container-low'}">
                 <span>Todos</span>
-                <span class="px-1.5 py-0.2 rounded-full font-mono text-[10px] ${this.currentFilter === 'all' ? 'bg-on-primary/20 text-on-primary' : 'bg-white/10 text-outline'}">${allCount}</span>
+                <span class="px-1.5 py-0.2 rounded-full font-mono text-[10px] ${this.currentFilter === 'all' ? 'bg-white/20 text-white' : 'bg-surface-container-high text-[#434655]'}">${allCount}</span>
               </button>
-              <button data-filter="airing" class="filter-pill flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 transition-all ${this.currentFilter === 'airing' ? 'bg-secondary text-on-secondary shadow-md' : 'bg-surface-container text-on-surface-variant hover:bg-surface-container-high'}">
+              <button data-filter="airing" class="filter-pill flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold shrink-0 transition-all border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_#18181B] ${this.currentFilter === 'airing' ? 'bg-[#059669] text-white' : 'bg-surface-container-lowest text-[#18181B] hover:bg-surface-container-low'}">
                 <span>En emisión</span>
-                <span class="px-1.5 py-0.2 rounded-full font-mono text-[10px] ${this.currentFilter === 'airing' ? 'bg-on-secondary/20 text-on-secondary' : 'bg-secondary-container/20 text-secondary'}">${airingCount}</span>
+                <span class="px-1.5 py-0.2 rounded-full font-mono text-[10px] ${this.currentFilter === 'airing' ? 'bg-white/20 text-white' : 'bg-[#059669]/15 text-[#059669]'}">${airingCount}</span>
               </button>
-              <button data-filter="completed" class="filter-pill flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 transition-all ${this.currentFilter === 'completed' ? 'bg-tertiary text-on-tertiary shadow-md' : 'bg-surface-container text-on-surface-variant hover:bg-surface-container-high'}">
+              <button data-filter="completed" class="filter-pill flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold shrink-0 transition-all border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_#18181B] ${this.currentFilter === 'completed' ? 'bg-[#1D4ED8] text-white' : 'bg-surface-container-lowest text-[#18181B] hover:bg-surface-container-low'}">
                 <span>Finalizadas</span>
-                <span class="px-1.5 py-0.2 rounded-full font-mono text-[10px] ${this.currentFilter === 'completed' ? 'bg-on-tertiary/20 text-on-tertiary' : 'bg-tertiary-container/30 text-tertiary'}">${completedCount}</span>
+                <span class="px-1.5 py-0.2 rounded-full font-mono text-[10px] ${this.currentFilter === 'completed' ? 'bg-white/20 text-white' : 'bg-[#1D4ED8]/15 text-[#1D4ED8]'}">${completedCount}</span>
               </button>
-              <button data-filter="planning" class="filter-pill flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 transition-all ${this.currentFilter === 'planning' ? 'bg-amber-400 text-black shadow-md' : 'bg-surface-container text-on-surface-variant hover:bg-surface-container-high'}">
+              <button data-filter="planning" class="filter-pill flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold shrink-0 transition-all border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_#18181B] ${this.currentFilter === 'planning' ? 'bg-[#D97706] text-white' : 'bg-surface-container-lowest text-[#18181B] hover:bg-surface-container-low'}">
                 <span>Pendientes</span>
-                <span class="px-1.5 py-0.2 rounded-full font-mono text-[10px] ${this.currentFilter === 'planning' ? 'bg-black/20 text-black' : 'bg-surface-container-highest text-amber-400'}">${planningCount}</span>
+                <span class="px-1.5 py-0.2 rounded-full font-mono text-[10px] ${this.currentFilter === 'planning' ? 'bg-white/20 text-white' : 'bg-[#D97706]/15 text-[#D97706]'}">${planningCount}</span>
               </button>
-              <button data-filter="dropped" class="filter-pill flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 transition-all ${this.currentFilter === 'dropped' ? 'bg-error text-on-error shadow-md' : 'bg-surface-container text-on-surface-variant hover:bg-surface-container-high'}">
+              <button data-filter="dropped" class="filter-pill flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold shrink-0 transition-all border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_#18181B] ${this.currentFilter === 'dropped' ? 'bg-[#ba1a1a] text-white' : 'bg-surface-container-lowest text-[#18181B] hover:bg-surface-container-low'}">
                 <span>Dropeadas</span>
-                <span class="px-1.5 py-0.2 rounded-full font-mono text-[10px] ${this.currentFilter === 'dropped' ? 'bg-on-error/20 text-on-error' : 'bg-error-container/20 text-error'}">${droppedCount}</span>
+                <span class="px-1.5 py-0.2 rounded-full font-mono text-[10px] ${this.currentFilter === 'dropped' ? 'bg-white/20 text-white' : 'bg-[#ba1a1a]/15 text-[#ba1a1a]'}">${droppedCount}</span>
               </button>
             </div>
           </div>
 
           <!-- Active filters badge bar if any -->
           ${hasActiveAdvancedFilters ? `
-            <div class="flex items-center gap-2 text-xs bg-surface-container px-3 py-1.5 rounded-xl border border-white/5">
-              <span class="text-outline">Filtros activos:</span>
-              ${this.currentGenre !== 'all' ? `<span class="bg-secondary/20 text-secondary px-2 py-0.5 rounded font-bold">${this.currentGenre}</span>` : ''}
-              ${this.currentFormat !== 'all' ? `<span class="bg-primary/20 text-primary px-2 py-0.5 rounded font-bold">${this.currentFormat}</span>` : ''}
-              <button id="btn-clear-advanced-filters" class="ml-auto text-outline hover:text-white flex items-center gap-0.5">
+            <div class="flex items-center gap-2 text-xs bg-surface-container-lowest px-3 py-2 rounded-xl border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B]">
+              <span class="text-on-surface-variant font-semibold">Filtros activos:</span>
+              ${this.currentGenre !== 'all' ? `<span class="bg-[#059669]/15 text-[#059669] border border-[#059669]/30 px-2 py-0.5 rounded font-bold">${this.currentGenre}</span>` : ''}
+              ${this.currentFormat !== 'all' ? `<span class="bg-[#1D4ED8]/15 text-[#1D4ED8] border border-[#1D4ED8]/30 px-2 py-0.5 rounded font-bold">${this.currentFormat}</span>` : ''}
+              <button id="btn-clear-advanced-filters" class="ml-auto text-[#18181B] hover:text-[#ba1a1a] font-bold flex items-center gap-0.5">
                 <span class="material-symbols-outlined text-[14px]">close</span> Quitar
               </button>
             </div>
@@ -116,14 +116,6 @@ window.AniVault.views = window.AniVault.views || {};
           <!-- Anime Catalog Cards Container -->
           <div id="library-cards-container" class="flex flex-col gap-3 mt-1">
             ${this.renderCardsHtml(animes)}
-          </div>
-
-          <!-- Floating Action Button (+ Añadir anime) -->
-          <div class="fixed bottom-20 right-4 z-40 md:right-8">
-            <button onclick="window.location.hash='#/anadir'" aria-label="Añadir nuevo anime" class="flex items-center gap-2 bg-gradient-to-r from-primary to-primary-container text-on-primary px-4 py-3 rounded-full shadow-[0_8px_24px_rgba(160,120,255,0.45)] hover:shadow-[0_12px_28px_rgba(160,120,255,0.65)] active:scale-95 transition-all group" type="button">
-              <span class="material-symbols-outlined text-[22px] group-hover:rotate-90 transition-transform">add</span>
-              <span class="text-xs font-bold tracking-wide">Añadir Anime</span>
-            </button>
           </div>
 
         </div>
@@ -136,15 +128,15 @@ window.AniVault.views = window.AniVault.views || {};
       const store = window.AniVault.store;
       if (store.animes.length === 0) {
         return `
-          <div class="flex flex-col items-center justify-center p-8 md:p-14 text-center bg-surface-container-low rounded-3xl border border-dashed border-white/10 mt-3 shadow-xl">
-            <div class="w-16 h-16 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-3.5 shadow-[0_0_24px_rgba(208,188,255,0.2)]">
+          <div class="flex flex-col items-center justify-center p-8 md:p-14 text-center bg-surface-container-lowest rounded-xl border-[1.5px] border-[#18181B] shadow-[3px_3px_0px_#18181B] mt-3">
+            <div class="w-16 h-16 rounded-xl bg-[#1D4ED8]/10 border-[1.5px] border-[#18181B] flex items-center justify-center text-[#1D4ED8] mb-3.5 shadow-[2px_2px_0px_#18181B]">
               <span class="material-symbols-outlined text-3xl">video_library</span>
             </div>
-            <h3 class="font-display font-extrabold text-xl text-on-surface">Tu Bóveda está vacía</h3>
+            <h3 class="font-display font-extrabold text-xl text-[#18181B]">Tu Bóveda está vacía</h3>
             <p class="text-xs text-on-surface-variant max-w-sm mt-1.5 leading-relaxed">
               Comienza a construir tu biblioteca anime personal. Añade manualmente tus series en emisión, finalizadas o pendientes.
             </p>
-            <button onclick="window.location.hash='#/anadir'" class="mt-5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary to-primary-container text-on-primary text-xs font-bold shadow-lg hover:shadow-[0_8px_20px_rgba(160,120,255,0.4)] active:scale-95 transition-all flex items-center gap-2">
+            <button onclick="window.location.hash='#/anadir'" class="mt-5 px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1e40af] text-white text-xs font-bold border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all flex items-center gap-2">
               <span class="material-symbols-outlined text-[18px]">add</span>
               <span>Añadir mi primer anime</span>
             </button>
@@ -154,9 +146,9 @@ window.AniVault.views = window.AniVault.views || {};
 
       if (animes.length === 0) {
         return `
-          <div class="flex flex-col items-center justify-center p-10 text-center bg-surface-container-low rounded-2xl border border-dashed border-white/10 mt-2">
+          <div class="flex flex-col items-center justify-center p-10 text-center bg-surface-container-lowest rounded-xl border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] mt-2">
             <span class="material-symbols-outlined text-4xl text-outline mb-2">search_off</span>
-            <h3 class="font-display font-semibold text-base text-on-surface">No se encontraron animes</h3>
+            <h3 class="font-display font-bold text-base text-[#18181B]">No se encontraron animes</h3>
             <p class="text-xs text-on-surface-variant max-w-xs mt-1">Intenta con otro término de búsqueda o restablece los filtros.</p>
           </div>
         `;
@@ -169,10 +161,10 @@ window.AniVault.views = window.AniVault.views || {};
         const progressPercent = activeSeason.totalEps > 0 ? Math.min(100, Math.round((activeSeason.currentEp / activeSeason.totalEps) * 100)) : 0;
 
         const statusBadges = {
-          'airing': { label: 'En emisión', bg: 'bg-secondary-container/20', text: 'text-secondary' },
-          'completed': { label: 'Finalizada', bg: 'bg-tertiary-container/30', text: 'text-tertiary' },
-          'planning': { label: 'Pendiente', bg: 'bg-amber-400/15', text: 'text-amber-400' },
-          'dropped': { label: 'Dropeada', bg: 'bg-error-container/30', text: 'text-error' }
+          'airing': { label: 'En emisión', bg: 'bg-[#059669]/15 border border-[#059669]/30', text: 'text-[#059669]', bar: 'bg-[#059669]' },
+          'completed': { label: 'Finalizada', bg: 'bg-[#059669]/15 border border-[#059669]/30', text: 'text-[#059669]', bar: 'bg-[#059669]' },
+          'planning': { label: 'Pendiente', bg: 'bg-[#D97706]/15 border border-[#D97706]/30', text: 'text-[#D97706]', bar: 'bg-[#D97706]' },
+          'dropped': { label: 'Dropeada', bg: 'bg-[#ba1a1a]/15 border border-[#ba1a1a]/30', text: 'text-[#ba1a1a]', bar: 'bg-[#ba1a1a]' }
         };
         const statusMeta = statusBadges[anime.status] || statusBadges.airing;
         const extras = anime.movies || [];
@@ -180,16 +172,15 @@ window.AniVault.views = window.AniVault.views || {};
         const ovasCount = extras.filter(m => m.type === 'ova').length || anime.ovasCount || 0;
 
         return `
-          <div class="anime-card relative bg-surface-container-low hover:bg-surface-container rounded-2xl p-3 border border-white/5 shadow-md hover:border-primary/20 transition-all group cursor-pointer overflow-hidden" data-id="${anime.id}">
+          <div class="anime-card relative bg-surface-container-lowest hover:bg-surface-container-low rounded-xl p-3 border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] transition-all group cursor-pointer overflow-hidden" data-id="${anime.id}">
             <div class="flex gap-3">
               
               <!-- Thumbnail Cover -->
-              <div class="relative w-24 h-36 rounded-xl overflow-hidden shrink-0 shadow-md bg-surface-container-highest">
+              <div class="relative w-24 h-36 rounded-lg overflow-hidden shrink-0 border-[1.5px] border-[#18181B] bg-surface-container-high">
                 <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="${anime.coverUrl}" alt="${anime.title}" onerror="this.src='https://images.unsplash.com/photo-1578632767115-351597cf2477?w=600&q=80'"/>
-                <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/80 via-transparent to-transparent"></div>
-                <div class="absolute top-1.5 left-1.5 bg-black/60 backdrop-blur-md px-1.5 py-0.5 rounded-md text-[10px] font-bold font-mono text-amber-300 flex items-center gap-0.5">
+                <div class="absolute top-1.5 left-1.5 bg-white/95 border border-[#18181B] px-1.5 py-0.5 rounded text-[10px] font-bold font-mono text-[#18181B] flex items-center gap-0.5">
                   <span>${anime.rating || '8.0'}</span>
-                  <span class="material-symbols-outlined text-[10px]">star</span>
+                  <span class="material-symbols-outlined text-[10px] text-[#D97706]" style="font-variation-settings: 'FILL' 1;">star</span>
                 </div>
               </div>
 
@@ -197,17 +188,17 @@ window.AniVault.views = window.AniVault.views || {};
               <div class="flex flex-col flex-1 min-w-0 justify-between py-0.5">
                 <div>
                   <div class="flex items-start justify-between gap-1">
-                    <h3 class="font-display font-bold text-base text-on-surface truncate leading-tight group-hover:text-primary transition-colors">${anime.title}</h3>
-                    <button class="btn-card-fav p-1 text-on-surface-variant hover:text-amber-400 active:scale-125 transition-transform shrink-0" data-id="${anime.id}" type="button" title="Marcar como favorito">
-                      <span class="material-symbols-outlined text-[20px] ${anime.favorite ? 'text-amber-400' : 'text-outline'}" style="font-variation-settings: 'FILL' ${anime.favorite ? 1 : 0};">star</span>
+                    <h3 class="font-display font-bold text-base text-[#18181B] truncate leading-tight group-hover:text-[#1D4ED8] transition-colors">${anime.title}</h3>
+                    <button class="btn-card-fav p-1 active:scale-125 transition-transform shrink-0" data-id="${anime.id}" type="button" title="Marcar como favorito">
+                      <span class="material-symbols-outlined text-[20px] ${anime.favorite ? 'text-[#D97706]' : 'text-outline'}" style="font-variation-settings: 'FILL' ${anime.favorite ? 1 : 0};">star</span>
                     </button>
                   </div>
                   <p class="text-xs text-on-surface-variant truncate">${anime.altTitle || anime.studio || 'Anime'}</p>
 
                   <div class="flex flex-wrap gap-1 mt-2">
-                    <span class="bg-surface-container-high text-on-surface-variant px-1.5 py-0.5 rounded text-[10px] font-mono">${seasons.length} Temp.</span>
-                    <span class="bg-surface-container-high text-on-surface-variant px-1.5 py-0.5 rounded text-[10px] font-mono">${moviesCount} Pelis</span>
-                    <span class="bg-surface-container-high text-on-surface-variant px-1.5 py-0.5 rounded text-[10px] font-mono">${ovasCount} OVAs</span>
+                    <span class="bg-surface-container-low border border-[#18181B]/25 text-[#18181B] px-1.5 py-0.5 rounded text-[10px] font-mono font-medium">${seasons.length} Temp.</span>
+                    <span class="bg-surface-container-low border border-[#18181B]/25 text-[#18181B] px-1.5 py-0.5 rounded text-[10px] font-mono font-medium">${moviesCount} Pelis</span>
+                    <span class="bg-surface-container-low border border-[#18181B]/25 text-[#18181B] px-1.5 py-0.5 rounded text-[10px] font-mono font-medium">${ovasCount} OVAs</span>
                   </div>
                 </div>
 
@@ -215,21 +206,21 @@ window.AniVault.views = window.AniVault.views || {};
                 <div class="mt-2.5">
                   <div class="flex items-center justify-between gap-2 mb-1.5">
                     <div class="flex items-center gap-1.5 min-w-0">
-                      <span class="material-symbols-outlined text-[14px] text-primary">play_circle</span>
-                      <span class="font-mono text-xs text-on-surface font-semibold truncate">T${seasonIndex}: Cap. ${activeSeason.currentEp} / ${activeSeason.totalEps || '?'}</span>
+                      <span class="material-symbols-outlined text-[14px] text-[#1D4ED8]">play_circle</span>
+                      <span class="font-mono text-xs text-[#18181B] font-semibold truncate tabular-nums">T${seasonIndex}: Cap. ${activeSeason.currentEp} / ${activeSeason.totalEps || '?'}</span>
                     </div>
                     <span class="${statusMeta.bg} ${statusMeta.text} px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0">${statusMeta.label}</span>
                   </div>
 
-                  <div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
-                    <div class="h-full rounded-full transition-all duration-300 ${anime.status === 'completed' ? 'bg-tertiary' : 'bg-primary'}" style="width: ${progressPercent}%"></div>
+                  <div class="w-full bg-surface-container-high border border-[#18181B]/20 rounded-full h-1.5 overflow-hidden">
+                    <div class="h-full rounded-full transition-all duration-300 ${statusMeta.bar}" style="width: ${progressPercent}%"></div>
                   </div>
                 </div>
 
               </div>
 
               <!-- Chevron indicator -->
-              <div class="flex items-center justify-center pl-1 text-outline group-hover:text-primary group-hover:translate-x-0.5 transition-all">
+              <div class="flex items-center justify-center pl-1 text-[#434655] group-hover:text-[#1D4ED8] group-hover:translate-x-0.5 transition-all">
                 <span class="material-symbols-outlined text-[20px]">chevron_right</span>
               </div>
 
@@ -254,7 +245,7 @@ window.AniVault.views = window.AniVault.views || {};
             const icon = favBtn.querySelector('.material-symbols-outlined');
             if (icon) {
               icon.style.fontVariationSettings = isFav ? "'FILL' 1" : "'FILL' 0";
-              icon.className = `material-symbols-outlined text-[20px] ${isFav ? 'text-amber-400' : 'text-outline'}`;
+              icon.className = `material-symbols-outlined text-[20px] ${isFav ? 'text-[#D97706]' : 'text-outline'}`;
             }
             window.showToast?.(isFav ? 'Añadido a favoritos ⭐' : 'Retirado de favoritos');
             return;

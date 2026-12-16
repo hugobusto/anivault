@@ -21,24 +21,21 @@ window.AniVault.views = window.AniVault.views || {};
         <div class="flex flex-col w-full pb-16 max-w-2xl mx-auto gap-4">
           
           <!-- User Profile Card -->
-          <div class="relative w-full rounded-2xl bg-surface-container-low p-5 border border-white/5 shadow-xl overflow-hidden mt-1">
-            <div class="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-primary-container/20 blur-3xl pointer-events-none"></div>
-            <div class="absolute -bottom-16 -left-12 w-40 h-40 rounded-full bg-secondary-container/15 blur-2xl pointer-events-none"></div>
-
+          <div class="relative w-full rounded-2xl bg-white p-5 border-[1.5px] border-[#18181B] shadow-[2px_3px_0px_#18181B] overflow-hidden mt-1">
             <div class="relative flex flex-col items-center text-center">
               
               <!-- Avatar Frame with Camera Edit Button -->
               <div class="relative mb-3">
-                <div class="w-24 h-24 rounded-full p-1 bg-gradient-to-tr from-primary via-primary-container to-secondary shadow-[0_0_24px_rgba(160,120,255,0.45)]">
-                  <div class="w-full h-full rounded-full overflow-hidden bg-surface-container-high flex items-center justify-center">
+                <div class="w-24 h-24 rounded-full p-1 bg-[#1D4ED8] border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B]">
+                  <div class="w-full h-full rounded-full overflow-hidden bg-surface-container-low flex items-center justify-center">
                     ${user.avatarUrl ? `
                       <img id="profile-avatar-img" class="w-full h-full object-cover" src="${user.avatarUrl}" alt="${user.username}"/>
                     ` : `
-                      <span class="material-symbols-outlined text-primary text-[38px]">person</span>
+                      <span class="material-symbols-outlined text-[#1D4ED8] text-[38px]">person</span>
                     `}
                   </div>
                 </div>
-                <button id="btn-edit-avatar" title="Elegir foto desde tu dispositivo" aria-label="Cambiar foto de perfil" class="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg active:scale-90 transition-transform">
+                <button id="btn-edit-avatar" title="Elegir foto desde tu dispositivo" aria-label="Cambiar foto de perfil" class="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-[#1D4ED8] text-white flex items-center justify-center border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all">
                   <span class="material-symbols-outlined text-[17px]">photo_camera</span>
                 </button>
                 <input type="file" id="profile-avatar-file-input" accept="image/*" class="hidden"/>
@@ -46,40 +43,40 @@ window.AniVault.views = window.AniVault.views || {};
 
               <!-- Username & Automatic Rank/Title -->
               <div class="flex items-center justify-center gap-1.5 mb-1">
-                <h2 class="font-display font-extrabold text-xl text-on-surface tracking-tight" id="profile-username-display">${user.username}</h2>
-                <button id="btn-edit-username" title="Editar nombre" class="text-on-surface-variant hover:text-primary p-0.5">
+                <h2 class="font-display font-extrabold text-xl text-[#18181B] tracking-tight" id="profile-username-display">${user.username}</h2>
+                <button id="btn-edit-username" title="Editar nombre" class="text-on-surface-variant hover:text-[#1D4ED8] p-0.5">
                   <span class="material-symbols-outlined text-[16px]">edit</span>
                 </button>
               </div>
 
-              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-highest/80 text-primary text-xs font-semibold border border-white/5" title="Tu rango sube automáticamente según los animes guardados">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EFF6FF] text-[#1D4ED8] text-xs font-bold border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B]" title="Tu rango sube automáticamente según los animes guardados">
                 <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
                 <span id="profile-level-display">${rankInfo.formattedLabel}</span>
               </div>
 
               <!-- Rank Progress Strip -->
-              <div class="w-full max-w-xs mt-2 mb-3 flex flex-col gap-1">
-                <div class="flex items-center justify-between text-[10px] font-mono text-on-surface-variant">
+              <div class="w-full max-w-xs mt-2.5 mb-3 flex flex-col gap-1">
+                <div class="flex items-center justify-between text-[10px] font-mono font-semibold text-on-surface-variant">
                   <span>${rankInfo.count} ${rankInfo.count === 1 ? 'anime' : 'animes'}</span>
                   <span>${rankInfo.next ? `Faltan ${rankInfo.remaining} para Nivel ${rankInfo.next.level}` : `¡Rango máximo (${rankInfo.totalRanks}/${rankInfo.totalRanks})!`}</span>
                 </div>
-                <div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
-                  <div class="h-full rounded-full bg-gradient-to-r from-primary to-secondary transition-all duration-300" style="width: ${rankInfo.progressPercent}%"></div>
+                <div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden border border-[#18181B]">
+                  <div class="h-full rounded-full bg-[#1D4ED8] transition-all duration-300" style="width: ${rankInfo.progressPercent}%"></div>
                 </div>
               </div>
 
               <!-- Cloud Status Indicator -->
-              <div class="w-full rounded-xl bg-surface-container/70 p-3 flex items-center justify-between border border-white/5 shadow-inner">
+              <div class="w-full rounded-xl bg-surface-container-low p-3 flex items-center justify-between border-[1.5px] border-[#18181B]">
                 <div class="flex items-center gap-2.5 min-w-0">
-                  <div class="w-9 h-9 rounded-xl bg-surface-container-highest flex items-center justify-center shrink-0">
-                    <span class="material-symbols-outlined text-[20px] ${isAuthenticated ? 'text-tertiary' : 'text-outline'}">database</span>
+                  <div class="w-9 h-9 rounded-xl bg-white border-[1.5px] border-[#18181B] flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[20px] ${isAuthenticated ? 'text-[#059669]' : 'text-outline'}">database</span>
                   </div>
                   <div class="flex flex-col text-left min-w-0">
-                    <span class="text-xs font-bold text-on-surface truncate">${isAuthenticated ? (authProfile?.email || 'Cuenta sincronizada en la nube') : 'Modo Local (Sin cuenta iniciada)'}</span>
+                    <span class="text-xs font-bold text-[#18181B] truncate">${isAuthenticated ? (authProfile?.email || 'Cuenta sincronizada en la nube') : 'Modo Local (Sin cuenta iniciada)'}</span>
                     <span class="text-[11px] text-on-surface-variant truncate">Último sync: ${formattedDate}</span>
                   </div>
                 </div>
-                <div class="flex items-center gap-1 px-2.5 py-1 rounded-full ${isAuthenticated ? 'bg-tertiary-container/30 text-tertiary' : 'bg-surface-container-high text-outline'} text-xs font-bold shrink-0">
+                <div class="flex items-center gap-1 px-2.5 py-1 rounded-full ${isAuthenticated ? 'bg-[#ECFDF5] text-[#059669] border border-[#059669]/30' : 'bg-white text-outline border border-[#18181B]/30'} text-xs font-bold shrink-0">
                   <span class="material-symbols-outlined text-[13px] ${isAuthenticated ? 'animate-pulse' : ''}">check_circle</span>
                   <span>${isAuthenticated ? 'Nube' : 'Local'}</span>
                 </div>
@@ -89,40 +86,40 @@ window.AniVault.views = window.AniVault.views || {};
           </div>
 
           <!-- Account & Private Cloud Sync Section -->
-          <div class="bg-surface-container-low rounded-2xl p-4 border border-white/5 shadow-md flex flex-col gap-3">
+          <div class="bg-white rounded-2xl p-4 border-[1.5px] border-[#18181B] shadow-[2px_3px_0px_#18181B] flex flex-col gap-3">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
-                <div class="w-7 h-7 rounded-lg bg-tertiary/20 text-tertiary flex items-center justify-center">
+                <div class="w-7 h-7 rounded-lg bg-[#ECFDF5] border border-[#18181B] text-[#059669] flex items-center justify-center">
                   <span class="material-symbols-outlined text-[18px]">manage_accounts</span>
                 </div>
-                <h3 class="font-display font-bold text-sm text-on-surface">Cuenta y Biblioteca Privada</h3>
+                <h3 class="font-display font-bold text-sm text-[#18181B]">Cuenta y Biblioteca Privada</h3>
               </div>
-              <span class="text-[10px] font-mono font-bold ${isAuthenticated ? 'text-tertiary bg-tertiary-container/20' : 'text-secondary bg-secondary-container/20'} px-2 py-0.5 rounded-full">
+              <span class="text-[10px] font-mono font-bold ${isAuthenticated ? 'text-[#059669] bg-[#ECFDF5] border border-[#059669]/30' : 'text-[#904d00] bg-[#FEF3C7] border border-[#F59E0B]/40'} px-2 py-0.5 rounded-full">
                 ${isAuthenticated ? (authProfile?.provider === 'google' ? 'Google Auth' : 'Cuenta Email') : 'Sin sesión'}
               </span>
             </div>
 
             ${isAuthenticated ? `
               <p class="text-xs text-on-surface-variant leading-relaxed">
-                Sesión iniciada como <strong class="text-on-surface">${authProfile?.email || user.username}</strong>. Tu catálogo es privado y solo tú puedes verlo o modificarlo desde cualquiera de tus dispositivos.
+                Sesión iniciada como <strong class="text-[#18181B]">${authProfile?.email || user.username}</strong>. Tu catálogo es privado y solo tú puedes verlo o modificarlo desde cualquiera de tus dispositivos.
               </p>
 
               <div class="flex flex-col gap-2">
                 <div class="grid grid-cols-2 gap-2">
-                  <button id="btn-test-supabase-conn" class="py-2 px-3 rounded-xl bg-surface-container-high hover:bg-surface-bright text-on-surface text-xs font-semibold transition-all flex items-center justify-center gap-1 border border-white/5">
-                    <span class="material-symbols-outlined text-[16px]">bolt</span> Comprobar Nube
+                  <button id="btn-test-supabase-conn" class="py-2 px-3 rounded-xl bg-surface-container-low hover:bg-surface-container text-[#18181B] text-xs font-bold border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all flex items-center justify-center gap-1">
+                    <span class="material-symbols-outlined text-[16px] text-[#1D4ED8]">bolt</span> Comprobar Nube
                   </button>
-                  <button id="btn-logout-account" class="py-2 px-3 rounded-xl bg-error-container/20 hover:bg-error-container/35 text-error text-xs font-bold transition-all flex items-center justify-center gap-1 border border-error/20">
+                  <button id="btn-logout-account" class="py-2 px-3 rounded-xl bg-[#FEE2E2] hover:bg-[#FECACA] text-[#BA1A1A] text-xs font-bold border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all flex items-center justify-center gap-1">
                     <span class="material-symbols-outlined text-[16px]">logout</span> Cerrar Sesión
                   </button>
                 </div>
 
-                <button id="btn-sync-all-action" class="w-full py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-secondary text-xs font-bold transition-all flex items-center justify-center gap-1.5 border border-secondary/20 shadow-sm">
+                <button id="btn-sync-all-action" class="w-full py-2.5 rounded-xl bg-white hover:bg-surface-container-low text-[#1D4ED8] text-xs font-bold border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all flex items-center justify-center gap-1.5">
                   <span class="material-symbols-outlined text-[16px]">cloud_upload</span>
                   <span>Subir mi catálogo local a Supabase (sobreescribir nube)</span>
                 </button>
 
-                <button id="btn-pull-cloud-action" class="w-full py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-tertiary text-xs font-bold transition-all flex items-center justify-center gap-1.5 border border-tertiary/20 shadow-sm">
+                <button id="btn-pull-cloud-action" class="w-full py-2.5 rounded-xl bg-white hover:bg-surface-container-low text-[#059669] text-xs font-bold border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all flex items-center justify-center gap-1.5">
                   <span class="material-symbols-outlined text-[16px]">cloud_download</span>
                   <span>Descargar nube a este dispositivo (actualizar local)</span>
                 </button>
@@ -131,7 +128,7 @@ window.AniVault.views = window.AniVault.views || {};
               <p class="text-xs text-on-surface-variant leading-relaxed">
                 Estás usando AniVault en modo local. Inicia sesión o crea una cuenta gratuita con Google o tu correo para guardar tu propia biblioteca privada en la nube y usarla en PC y móvil.
               </p>
-              <button id="btn-go-login-account" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-primary to-primary-container text-on-primary text-xs font-bold transition-all active:scale-95 flex items-center justify-center gap-2 shadow-md">
+              <button id="btn-go-login-account" class="w-full py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#0037b0] text-white text-xs font-bold border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all flex items-center justify-center gap-2">
                 <span class="material-symbols-outlined text-[18px]">login</span>
                 <span>Iniciar Sesión / Crear Cuenta</span>
               </button>
@@ -139,69 +136,69 @@ window.AniVault.views = window.AniVault.views || {};
           </div>
 
           <!-- Telegram Bot Section -->
-          <div class="bg-surface-container-low rounded-2xl p-4 border border-white/5 shadow-md flex flex-col gap-3">
+          <div class="bg-white rounded-2xl p-4 border-[1.5px] border-[#18181B] shadow-[2px_3px_0px_#18181B] flex flex-col gap-3">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
-                <div class="w-7 h-7 rounded-lg bg-secondary/20 text-secondary flex items-center justify-center">
+                <div class="w-7 h-7 rounded-lg bg-[#EFF6FF] border border-[#18181B] text-[#1D4ED8] flex items-center justify-center">
                   <span class="material-symbols-outlined text-[18px]">send</span>
                 </div>
-                <h3 class="font-display font-bold text-sm text-on-surface">Bot de Telegram (@AniVaultBot)</h3>
+                <h3 class="font-display font-bold text-sm text-[#18181B]">Bot de Telegram (@AniVaultBot)</h3>
               </div>
-              <span class="text-[10px] font-mono font-bold text-secondary bg-secondary-container/20 px-2 py-0.5 rounded-full">Telegram API</span>
+              <span class="text-[10px] font-mono font-bold text-[#1D4ED8] bg-[#EFF6FF] border border-[#1D4ED8]/30 px-2 py-0.5 rounded-full">Telegram API</span>
             </div>
 
             <p class="text-xs text-on-surface-variant leading-relaxed">
               Puedes consultar tus series y sumar capítulos directamente chateando con tu bot de Telegram desde el móvil.
             </p>
 
-            <div class="bg-surface-container p-3 rounded-xl border border-white/5 flex flex-col gap-1.5 font-mono text-[11px]">
-              <span class="text-secondary font-bold">Comandos disponibles en Telegram:</span>
+            <div class="bg-surface-container-low p-3 rounded-xl border-[1.5px] border-[#18181B] flex flex-col gap-1.5 font-mono text-[11px]">
+              <span class="text-[#1D4ED8] font-bold">Comandos disponibles en Telegram:</span>
               <div class="text-on-surface-variant flex flex-col gap-0.5">
-                <div><strong class="text-primary">/viendo</strong> - Lista tus animes en curso con su capítulo actual.</div>
-                <div><strong class="text-primary">/animes</strong> - Lista completa de tu biblioteca.</div>
-                <div><strong class="text-primary">/ep [anime] [cap]</strong> - Actualiza el capítulo visto al instante.</div>
-                <div><strong class="text-primary">/fav [anime]</strong> - Conmuta si una serie es favorita.</div>
+                <div><strong class="text-[#18181B]">/viendo</strong> - Lista tus animes en curso con su capítulo actual.</div>
+                <div><strong class="text-[#18181B]">/animes</strong> - Lista completa de tu biblioteca.</div>
+                <div><strong class="text-[#18181B]">/ep [anime] [cap]</strong> - Actualiza el capítulo visto al instante.</div>
+                <div><strong class="text-[#18181B]">/fav [anime]</strong> - Conmuta si una serie es favorita.</div>
               </div>
             </div>
 
             <div>
-              <label class="block text-[11px] font-bold text-outline uppercase mb-1" for="profile-telegram-token">TELEGRAM BOT TOKEN (Opcional)</label>
-              <input id="profile-telegram-token" type="password" value="${localStorage.getItem('anivault_telegram_token') || ''}" placeholder="123456789:ABCdefGhIJKlmNoPQRstuVWXyz..." class="w-full bg-surface-container px-3 py-2 rounded-xl text-xs font-mono text-on-surface placeholder:text-outline border border-white/5 focus:outline-none"/>
-              <span class="text-[10px] text-outline mt-1 block">Consíguelo gratis hablando con @BotFather en Telegram.</span>
+              <label class="block text-[11px] font-bold text-[#18181B] uppercase mb-1" for="profile-telegram-token">TELEGRAM BOT TOKEN (Opcional)</label>
+              <input id="profile-telegram-token" type="password" value="${localStorage.getItem('anivault_telegram_token') || ''}" placeholder="123456789:ABCdefGhIJKlmNoPQRstuVWXyz..." class="w-full bg-[#fbf8fc] px-3 py-2 rounded-xl text-xs font-mono text-[#18181B] placeholder:text-outline border-[1.5px] border-[#18181B] focus:outline-none"/>
+              <span class="text-[10px] text-on-surface-variant mt-1 block">Consíguelo gratis hablando con @BotFather en Telegram.</span>
             </div>
 
-            <button id="btn-save-telegram-token" class="py-2 px-3 rounded-xl bg-surface-container-high hover:bg-surface-bright text-xs font-bold text-secondary transition-all flex items-center justify-center gap-1 border border-white/5">
+            <button id="btn-save-telegram-token" class="py-2 px-3 rounded-xl bg-surface-container-low hover:bg-surface-container text-xs font-bold text-[#1D4ED8] border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all flex items-center justify-center gap-1">
               <span class="material-symbols-outlined text-[16px]">save</span> Guardar Token de Telegram
             </button>
           </div>
 
           <!-- Install as Native App (PWA) -->
-          <div class="bg-surface-container-low rounded-2xl p-4 border border-white/5 shadow-md flex flex-col gap-3">
+          <div class="bg-white rounded-2xl p-4 border-[1.5px] border-[#18181B] shadow-[2px_3px_0px_#18181B] flex flex-col gap-3">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
-                <img src="assets/logo.png" alt="AniVault" class="w-7 h-7 rounded-lg object-contain"/>
-                <h3 class="font-display font-bold text-sm text-on-surface">Instalar AniVault como Aplicación</h3>
+                <img src="assets/logo.png" alt="AniVault" class="w-7 h-7 rounded-lg object-contain border border-[#18181B]"/>
+                <h3 class="font-display font-bold text-sm text-[#18181B]">Instalar AniVault como Aplicación</h3>
               </div>
-              <span class="text-[10px] font-mono font-bold text-primary bg-primary/15 px-2 py-0.5 rounded-full">PWA App</span>
+              <span class="text-[10px] font-mono font-bold text-[#1D4ED8] bg-[#EFF6FF] border border-[#1D4ED8]/30 px-2 py-0.5 rounded-full">PWA App</span>
             </div>
 
             <p class="text-xs text-on-surface-variant leading-relaxed">
               Descarga AniVault como una aplicación independiente en tu PC o móvil (con acceso directo y su icono oficial, sin barra de navegador).
             </p>
 
-            <button id="btn-install-pwa-profile" type="button" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-primary to-primary-container text-on-primary text-xs font-bold transition-all active:scale-95 flex items-center justify-center gap-2 shadow-md">
+            <button id="btn-install-pwa-profile" type="button" class="w-full py-2.5 px-3 rounded-xl bg-[#1D4ED8] hover:bg-[#0037b0] text-white text-xs font-bold border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all flex items-center justify-center gap-2">
               <span class="material-symbols-outlined text-[18px]">install_mobile</span>
               <span>Descargar / Instalar Aplicación</span>
             </button>
           </div>
 
           <!-- Backup & Data (JSON) -->
-          <div class="bg-surface-container-low rounded-2xl p-4 border border-white/5 shadow-md flex flex-col gap-3">
+          <div class="bg-white rounded-2xl p-4 border-[1.5px] border-[#18181B] shadow-[2px_3px_0px_#18181B] flex flex-col gap-3">
             <div class="flex items-center gap-2">
-              <div class="w-7 h-7 rounded-lg bg-primary/20 text-primary flex items-center justify-center">
+              <div class="w-7 h-7 rounded-lg bg-[#EFF6FF] border border-[#18181B] text-[#1D4ED8] flex items-center justify-center">
                 <span class="material-symbols-outlined text-[18px]">folder_zip</span>
               </div>
-              <h3 class="font-display font-bold text-sm text-on-surface">Copias de Seguridad y Datos (JSON)</h3>
+              <h3 class="font-display font-bold text-sm text-[#18181B]">Copias de Seguridad y Datos (JSON)</h3>
             </div>
 
             <p class="text-xs text-on-surface-variant">
@@ -209,17 +206,17 @@ window.AniVault.views = window.AniVault.views || {};
             </p>
 
             <div class="grid grid-cols-2 gap-2 mt-1">
-              <button id="btn-export-backup-json" class="py-2.5 px-3 rounded-xl bg-surface-container hover:bg-surface-container-high text-xs font-bold text-on-surface transition-all flex items-center justify-center gap-1.5 border border-white/5">
-                <span class="material-symbols-outlined text-[16px] text-primary">download</span> Exportar Backup
+              <button id="btn-export-backup-json" class="py-2.5 px-3 rounded-xl bg-surface-container-low hover:bg-surface-container text-xs font-bold text-[#18181B] border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all flex items-center justify-center gap-1.5">
+                <span class="material-symbols-outlined text-[16px] text-[#1D4ED8]">download</span> Exportar Backup
               </button>
               
-              <button id="btn-import-backup-json-trigger" class="py-2.5 px-3 rounded-xl bg-surface-container hover:bg-surface-container-high text-xs font-bold text-on-surface transition-all flex items-center justify-center gap-1.5 border border-white/5">
-                <span class="material-symbols-outlined text-[16px] text-secondary">upload</span> Importar Backup
+              <button id="btn-import-backup-json-trigger" class="py-2.5 px-3 rounded-xl bg-surface-container-low hover:bg-surface-container text-xs font-bold text-[#18181B] border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all flex items-center justify-center gap-1.5">
+                <span class="material-symbols-outlined text-[16px] text-[#059669]">upload</span> Importar Backup
               </button>
               <input type="file" id="profile-import-file-input" accept=".json" class="hidden"/>
             </div>
 
-            <button id="btn-reset-demo-data" class="w-full py-2 rounded-xl text-outline hover:text-error hover:bg-error-container/20 text-xs font-semibold transition-all mt-1 flex items-center justify-center gap-1">
+            <button id="btn-reset-demo-data" class="w-full py-2.5 rounded-xl bg-[#FEE2E2]/60 hover:bg-[#FEE2E2] text-[#BA1A1A] text-xs font-bold border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all mt-1 flex items-center justify-center gap-1">
               <span class="material-symbols-outlined text-[15px]">delete_sweep</span>
               <span>Vaciar toda la biblioteca</span>
             </button>

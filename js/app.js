@@ -37,18 +37,18 @@ window.AniVault = window.AniVault || {};
     if (syncIcon && syncText && syncTextMobile) {
       if (isAuthenticated) {
         syncIcon.textContent = 'cloud_done';
-        syncIcon.className = 'material-symbols-outlined text-[15px] text-tertiary';
+        syncIcon.className = 'material-symbols-outlined text-[15px] text-[#059669]';
         syncText.textContent = authProfile && authProfile.email ? authProfile.email : 'Cloud Activo';
-        syncText.className = 'font-sans text-[11px] font-semibold text-tertiary hidden sm:inline max-w-[140px] truncate';
+        syncText.className = 'font-sans text-[11px] font-bold text-[#059669] hidden sm:inline max-w-[140px] truncate';
         syncTextMobile.textContent = 'Cloud';
-        syncTextMobile.className = 'font-sans text-[11px] font-semibold text-tertiary sm:hidden';
+        syncTextMobile.className = 'font-sans text-[11px] font-bold text-[#059669] sm:hidden';
       } else {
         syncIcon.textContent = 'cloud_off';
-        syncIcon.className = 'material-symbols-outlined text-[15px] text-secondary';
+        syncIcon.className = 'material-symbols-outlined text-[15px] text-[#904d00]';
         syncText.textContent = 'Modo Local';
-        syncText.className = 'font-sans text-[11px] font-semibold text-secondary hidden sm:inline';
+        syncText.className = 'font-sans text-[11px] font-bold text-[#904d00] hidden sm:inline';
         syncTextMobile.textContent = 'Local';
-        syncTextMobile.className = 'font-sans text-[11px] font-semibold text-secondary sm:hidden';
+        syncTextMobile.className = 'font-sans text-[11px] font-bold text-[#904d00] sm:hidden';
       }
     }
 

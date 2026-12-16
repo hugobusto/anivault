@@ -89,9 +89,9 @@ window.AniVault.views = window.AniVault.views || {};
       document.querySelectorAll('.nav-tab').forEach(tab => {
         const navTarget = tab.getAttribute('data-nav');
         if (navTarget === path) {
-          tab.className = 'nav-tab flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-1 transition-all text-primary font-bold';
+          tab.className = 'nav-tab flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-1 transition-all text-[#1D4ED8] font-bold';
         } else {
-          tab.className = 'nav-tab flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-1 transition-all text-on-surface-variant hover:text-on-surface';
+          tab.className = 'nav-tab flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-1 transition-all text-on-surface-variant hover:text-[#18181B]';
         }
       });
 

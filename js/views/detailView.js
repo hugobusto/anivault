@@ -46,31 +46,31 @@ window.AniVault.views = window.AniVault.views || {};
       container.innerHTML = `
         <div class="flex flex-col w-full pb-16">
           
-          <!-- Hero Banner with atmospheric depth & scrim overlay -->
-          <div class="relative w-full -mx-4 md:mx-0 md:rounded-3xl overflow-hidden shadow-2xl">
+          <!-- Hero Banner with Washi editorial scrim overlay -->
+          <div class="relative w-full -mx-4 md:mx-0 md:rounded-xl overflow-hidden border-b-[1.5px] md:border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B]">
             <div class="w-full h-72 md:h-96 bg-cover bg-center transition-transform duration-700 ease-out scale-105" style="background-image: url('${anime.bannerUrl || anime.coverUrl}');"></div>
             
-            <!-- Atmospheric Scrim Gradients -->
-            <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/60 to-transparent"></div>
-            <div class="absolute inset-0 bg-gradient-to-r from-surface-container-lowest/80 via-transparent to-surface-container-lowest/40"></div>
+            <!-- Atmospheric Light Washi Scrim Gradients -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#fbf8fc] via-[#fbf8fc]/75 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#fbf8fc]/60 via-transparent to-transparent"></div>
 
             <!-- Top Action Bar -->
             <div class="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-auto">
-              <button onclick="window.history.back()" title="Volver atrás" class="w-10 h-10 rounded-full bg-surface-container-lowest/70 hover:bg-surface-container backdrop-blur-md flex items-center justify-center text-on-surface shadow-lg transition-all active:scale-90 border border-white/10">
+              <button onclick="window.history.back()" title="Volver atrás" class="w-10 h-10 rounded-full bg-surface-container-lowest border-[1.5px] border-[#18181B] flex items-center justify-center text-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all">
                 <span class="material-symbols-outlined text-[20px]">arrow_back</span>
               </button>
 
               <div class="flex items-center gap-2">
                 <!-- Favorite Toggle -->
-                <button id="detail-btn-fav" title="Marcar como favorito" class="w-10 h-10 rounded-full bg-surface-container-lowest/70 hover:bg-surface-container backdrop-blur-md flex items-center justify-center shadow-lg transition-all active:scale-90 border border-white/10">
-                  <span class="material-symbols-outlined text-[20px] ${anime.favorite ? 'text-amber-400' : 'text-outline'}" style="font-variation-settings: 'FILL' ${anime.favorite ? 1 : 0};">star</span>
+                <button id="detail-btn-fav" title="Marcar como favorito" class="w-10 h-10 rounded-full bg-surface-container-lowest border-[1.5px] border-[#18181B] flex items-center justify-center shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all">
+                  <span class="material-symbols-outlined text-[20px] ${anime.favorite ? 'text-[#D97706]' : 'text-outline'}" style="font-variation-settings: 'FILL' ${anime.favorite ? 1 : 0};">star</span>
                 </button>
                 <!-- Share Button -->
-                <button id="detail-btn-share" title="Copiar ficha" class="w-10 h-10 rounded-full bg-surface-container-lowest/70 hover:bg-surface-container backdrop-blur-md flex items-center justify-center text-on-surface shadow-lg transition-all active:scale-90 border border-white/10">
+                <button id="detail-btn-share" title="Copiar ficha" class="w-10 h-10 rounded-full bg-surface-container-lowest border-[1.5px] border-[#18181B] flex items-center justify-center text-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all">
                   <span class="material-symbols-outlined text-[20px]">share</span>
                 </button>
                 <!-- Delete Button -->
-                <button id="detail-btn-delete" title="Eliminar anime" class="w-10 h-10 rounded-full bg-surface-container-lowest/70 hover:bg-red-500/20 backdrop-blur-md flex items-center justify-center text-error shadow-lg transition-all active:scale-90 border border-white/10">
+                <button id="detail-btn-delete" title="Eliminar anime" class="w-10 h-10 rounded-full bg-surface-container-lowest hover:bg-[#ffdad6] border-[1.5px] border-[#18181B] flex items-center justify-center text-[#ba1a1a] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all">
                   <span class="material-symbols-outlined text-[20px]">delete</span>
                 </button>
               </div>
@@ -79,70 +79,70 @@ window.AniVault.views = window.AniVault.views || {};
             <!-- Hero Content Overlay Box -->
             <div class="absolute bottom-0 left-0 right-0 p-4 md:p-6 flex flex-col gap-1">
               <div class="flex items-center gap-2">
-                <span class="text-xs font-mono font-semibold text-secondary bg-surface-container-high/80 backdrop-blur-md px-2 py-0.5 rounded border border-white/5 uppercase tracking-wider">${anime.studio || 'Estudio Oficial'}</span>
-                <span class="text-xs text-on-surface-variant flex items-center gap-1 font-medium">
-                  <span class="material-symbols-outlined text-[14px] text-tertiary">verified</span> Canon Oficial
+                <span class="text-xs font-mono font-bold text-[#18181B] bg-surface-container-lowest border-[1.5px] border-[#18181B] px-2 py-0.5 rounded uppercase tracking-wider">${anime.studio || 'Estudio Oficial'}</span>
+                <span class="text-xs text-[#18181B] flex items-center gap-1 font-semibold">
+                  <span class="material-symbols-outlined text-[14px] text-[#059669]">verified</span> Canon Oficial
                 </span>
               </div>
               
-              <h1 class="font-display font-extrabold text-2xl md:text-4xl text-on-surface drop-shadow-md tracking-tight leading-tight">${anime.title}</h1>
+              <h1 class="font-display font-extrabold text-2xl md:text-4xl text-[#18181B] tracking-tight leading-tight">${anime.title}</h1>
               <p class="text-xs md:text-sm text-on-surface-variant flex items-center gap-2">
-                <span class="text-primary font-medium">${anime.altTitle || ''}</span>
-                ${anime.genres ? `<span class="text-outline-variant">•</span><span class="truncate">${anime.genres}</span>` : ''}
+                <span class="text-[#1D4ED8] font-bold">${anime.altTitle || ''}</span>
+                ${anime.genres ? `<span class="text-[#18181B]/40">•</span><span class="truncate font-medium text-[#18181B]/80">${anime.genres}</span>` : ''}
               </p>
 
               <!-- Rating & Status Strip -->
-              <div class="flex items-center justify-between mt-3 bg-surface-container-low/80 backdrop-blur-xl rounded-2xl p-3 border border-white/10 shadow-lg">
+              <div class="flex items-center justify-between mt-3 bg-surface-container-lowest rounded-xl p-3 border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B]">
                 <div class="flex items-center gap-2.5">
-                  <div class="w-9 h-9 rounded-xl bg-primary-container flex items-center justify-center text-on-primary-container shadow-sm">
+                  <div class="w-9 h-9 rounded-lg bg-[#D97706] border-[1.5px] border-[#18181B] flex items-center justify-center text-white shadow-[1px_1px_0px_#18181B]">
                     <span class="material-symbols-outlined text-[20px]">hotel_class</span>
                   </div>
                   <div class="flex flex-col">
-                    <span class="text-[10px] text-on-surface-variant font-medium">Mi Puntuación</span>
+                    <span class="text-[10px] text-on-surface-variant font-semibold uppercase">Mi Puntuación</span>
                     <div class="flex items-center gap-1">
-                      <span class="font-display font-bold text-lg text-on-surface leading-none" id="score-display">${Number(anime.rating || 8.0).toFixed(1)}</span>
+                      <span class="font-display font-bold text-lg text-[#D97706] leading-none tabular-nums" id="score-display">${Number(anime.rating || 8.0).toFixed(1)}</span>
                       <span class="text-xs text-outline">/10</span>
-                      <button id="btn-edit-score" class="ml-1 text-primary hover:text-primary-fixed p-0.5">
+                      <button id="btn-edit-score" class="ml-1 text-[#1D4ED8] hover:opacity-80 p-0.5">
                         <span class="material-symbols-outlined text-[15px]">edit</span>
                       </button>
                     </div>
                   </div>
                 </div>
 
-                <div class="h-8 w-[1px] bg-white/10"></div>
+                <div class="h-8 w-[1.5px] bg-[#18181B]/20"></div>
 
                 <!-- Status Selector Dropdown -->
                 <div class="relative">
-                  <button id="btn-status-dropdown" type="button" class="flex items-center gap-1.5 bg-surface-container-highest hover:bg-surface-bright px-3 py-1.5 rounded-xl text-on-surface shadow-inner active:scale-95 transition-all border border-white/10 text-xs font-bold">
-                    <span id="status-dot-indicator" class="w-2 h-2 rounded-full ${anime.status === 'completed' ? 'bg-tertiary' : anime.status === 'planning' ? 'bg-amber-400' : anime.status === 'dropped' ? 'bg-error' : 'bg-secondary'}"></span>
+                  <button id="btn-status-dropdown" type="button" class="flex items-center gap-1.5 bg-surface-container-low hover:bg-surface-container px-3 py-1.5 rounded-lg text-[#18181B] border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all text-xs font-bold">
+                    <span id="status-dot-indicator" class="w-2 h-2 rounded-full ${anime.status === 'completed' ? 'bg-[#1D4ED8]' : anime.status === 'planning' ? 'bg-[#D97706]' : anime.status === 'dropped' ? 'bg-[#ba1a1a]' : 'bg-[#059669]'}"></span>
                     <span id="status-label-text">${anime.status === 'completed' ? 'Finalizada' : anime.status === 'planning' ? 'Pendiente' : anime.status === 'dropped' ? 'Dropeada' : 'En Emisión'}</span>
-                    <span class="material-symbols-outlined text-[16px] text-outline">expand_more</span>
+                    <span class="material-symbols-outlined text-[16px] text-[#18181B]">expand_more</span>
                   </button>
                   <!-- Pop-up upwards to avoid clipping inside overflow-hidden banner -->
-                  <div id="status-menu" class="hidden absolute right-0 bottom-full mb-2 w-44 bg-surface-container-high/95 backdrop-blur-xl rounded-2xl shadow-2xl p-1.5 z-50 border border-white/15 flex-col gap-1">
-                    <button type="button" data-status="airing" class="status-option flex items-center justify-between w-full text-left px-3 py-2 rounded-xl text-xs hover:bg-surface-bright text-secondary font-medium transition-colors">
+                  <div id="status-menu" class="hidden absolute right-0 bottom-full mb-2 w-44 bg-white rounded-xl shadow-[3px_3px_0px_#18181B] p-1.5 z-50 border-[1.5px] border-[#18181B] flex-col gap-1">
+                    <button type="button" data-status="airing" class="status-option flex items-center justify-between w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-surface-container-low text-[#059669] font-bold transition-colors">
                       <span class="flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-secondary"></span> En Emisión
+                        <span class="w-2 h-2 rounded-full bg-[#059669]"></span> En Emisión
                       </span>
-                      <span class="status-check-icon material-symbols-outlined text-[16px] text-secondary ${anime.status === 'airing' || !anime.status ? '' : 'hidden'}">check</span>
+                      <span class="status-check-icon material-symbols-outlined text-[16px] text-[#059669] ${anime.status === 'airing' || !anime.status ? '' : 'hidden'}">check</span>
                     </button>
-                    <button type="button" data-status="completed" class="status-option flex items-center justify-between w-full text-left px-3 py-2 rounded-xl text-xs hover:bg-surface-bright text-tertiary font-medium transition-colors">
+                    <button type="button" data-status="completed" class="status-option flex items-center justify-between w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-surface-container-low text-[#1D4ED8] font-bold transition-colors">
                       <span class="flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-tertiary"></span> Finalizada
+                        <span class="w-2 h-2 rounded-full bg-[#1D4ED8]"></span> Finalizada
                       </span>
-                      <span class="status-check-icon material-symbols-outlined text-[16px] text-tertiary ${anime.status === 'completed' ? '' : 'hidden'}">check</span>
+                      <span class="status-check-icon material-symbols-outlined text-[16px] text-[#1D4ED8] ${anime.status === 'completed' ? '' : 'hidden'}">check</span>
                     </button>
-                    <button type="button" data-status="planning" class="status-option flex items-center justify-between w-full text-left px-3 py-2 rounded-xl text-xs hover:bg-surface-bright text-amber-400 font-medium transition-colors">
+                    <button type="button" data-status="planning" class="status-option flex items-center justify-between w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-surface-container-low text-[#D97706] font-bold transition-colors">
                       <span class="flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-amber-400"></span> Pendiente
+                        <span class="w-2 h-2 rounded-full bg-[#D97706]"></span> Pendiente
                       </span>
-                      <span class="status-check-icon material-symbols-outlined text-[16px] text-amber-400 ${anime.status === 'planning' ? '' : 'hidden'}">check</span>
+                      <span class="status-check-icon material-symbols-outlined text-[16px] text-[#D97706] ${anime.status === 'planning' ? '' : 'hidden'}">check</span>
                     </button>
-                    <button type="button" data-status="dropped" class="status-option flex items-center justify-between w-full text-left px-3 py-2 rounded-xl text-xs hover:bg-surface-bright text-error font-medium transition-colors">
+                    <button type="button" data-status="dropped" class="status-option flex items-center justify-between w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-surface-container-low text-[#ba1a1a] font-bold transition-colors">
                       <span class="flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-error"></span> Dropeada
+                        <span class="w-2 h-2 rounded-full bg-[#ba1a1a]"></span> Dropeada
                       </span>
-                      <span class="status-check-icon material-symbols-outlined text-[16px] text-error ${anime.status === 'dropped' ? '' : 'hidden'}">check</span>
+                      <span class="status-check-icon material-symbols-outlined text-[16px] text-[#ba1a1a] ${anime.status === 'dropped' ? '' : 'hidden'}">check</span>
                     </button>
                   </div>
                 </div>
@@ -155,49 +155,49 @@ window.AniVault.views = window.AniVault.views || {};
           <div class="flex flex-col gap-3 mt-4">
             
             <!-- Season Navigation Tabs Bar -->
-            <div id="season-tabs-bar" class="flex items-center gap-2 bg-surface-container-lowest p-1 rounded-2xl border border-white/5 overflow-x-auto no-scrollbar">
+            <div id="season-tabs-bar" class="flex items-center gap-2 bg-surface-container-low p-1.5 rounded-xl border-[1.5px] border-[#18181B] overflow-x-auto no-scrollbar">
               ${seasons.map((s, idx) => `
-                <button data-season-idx="${idx}" class="season-tab-btn flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all text-center flex items-center justify-center gap-1.5 shrink-0 ${idx === this.activeSeasonIndex ? 'bg-surface-container-high text-on-surface shadow-md border border-white/10' : 'text-on-surface-variant hover:text-on-surface border border-transparent'}">
-                  <span class="season-dot w-1.5 h-1.5 rounded-full ${s.status === 'completed' ? 'bg-tertiary' : 'bg-secondary'}"></span>
+                <button data-season-idx="${idx}" class="season-tab-btn flex-1 py-2 px-3 rounded-lg text-xs font-bold transition-all text-center flex items-center justify-center gap-1.5 shrink-0 ${idx === this.activeSeasonIndex ? 'bg-surface-container-lowest text-[#18181B] border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B]' : 'text-on-surface-variant hover:text-[#18181B] border-[1.5px] border-transparent'}">
+                  <span class="season-dot w-1.5 h-1.5 rounded-full bg-[#059669]"></span>
                   <span class="season-name-label">${s.name}</span>
-                  <span class="season-ep-counter text-[10px] text-outline font-normal">(${s.currentEp}/${s.totalEps || '?'})</span>
+                  <span class="season-ep-counter text-[10px] text-[#059669] font-bold tabular-nums">(${s.currentEp}/${s.totalEps || '?'})</span>
                 </button>
               `).join('')}
-              <button id="btn-add-season" title="Añadir nueva temporada" class="p-2 rounded-xl text-primary hover:bg-surface-container-high shrink-0">
+              <button id="btn-add-season" title="Añadir nueva temporada" class="p-2 rounded-lg text-[#1D4ED8] hover:bg-white border-[1.5px] border-transparent hover:border-[#18181B] shrink-0 transition-all">
                 <span class="material-symbols-outlined text-[20px]">add</span>
               </button>
             </div>
 
             <!-- Active Season Controller (Micro-Reactive Core) -->
-            <div class="bg-surface-container-low rounded-2xl p-4 border border-white/5 shadow-md flex flex-col gap-4">
+            <div class="bg-surface-container-lowest rounded-xl p-4 border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] flex flex-col gap-4">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex flex-col">
-                  <span class="text-[10px] text-primary font-bold uppercase tracking-wider">Temporada Seleccionada</span>
-                  <h3 id="active-season-title" class="font-display font-bold text-base text-on-surface">${activeSeason.name}</h3>
+                  <span class="text-[10px] text-[#1D4ED8] font-bold uppercase tracking-wider">Temporada Seleccionada</span>
+                  <h3 id="active-season-title" class="font-display font-bold text-base text-[#18181B]">${activeSeason.name}</h3>
                 </div>
-                <div id="season-status-chip" class="flex items-center gap-1 bg-surface-container-high px-2.5 py-1 rounded-full text-secondary text-xs font-semibold">
-                  <span class="w-2 h-2 rounded-full bg-secondary ${activeSeason.status === 'completed' ? '' : 'animate-ping'}"></span>
+                <div id="season-status-chip" class="flex items-center gap-1.5 bg-[#059669]/10 border-[1.5px] border-[#059669] px-2.5 py-1 rounded-full text-[#059669] text-xs font-bold">
+                  <span class="w-2 h-2 rounded-full bg-[#059669] ${activeSeason.status === 'completed' ? '' : 'animate-ping'}"></span>
                   <span id="season-status-chip-text">${activeSeason.status === 'completed' ? 'Completada' : 'En Curso'}</span>
                 </div>
               </div>
 
               <!-- Large Stepper Controller -->
-              <div class="bg-surface-container rounded-xl p-3 flex items-center justify-between gap-3 border border-white/5 shadow-inner">
+              <div class="bg-surface-container-low rounded-xl p-3 flex items-center justify-between gap-3 border-[1.5px] border-[#18181B]">
                 <div class="flex flex-col pl-2">
-                  <span class="text-xs text-on-surface-variant">Progreso del arco</span>
+                  <span class="text-xs text-on-surface-variant font-medium">Progreso del arco</span>
                   <div class="flex items-baseline gap-1.5 mt-0.5">
-                    <span class="text-xs text-outline">Capítulo</span>
-                    <span class="font-display font-extrabold text-2xl text-primary" id="stepper-current-ep">${activeSeason.currentEp}</span>
-                    <span class="text-xs text-outline" id="stepper-total-ep">de ${activeSeason.totalEps || '?'}</span>
+                    <span class="text-xs text-outline font-semibold">Capítulo</span>
+                    <span class="font-display font-extrabold text-2xl text-[#1D4ED8] tabular-nums" id="stepper-current-ep">${activeSeason.currentEp}</span>
+                    <span class="text-xs text-outline font-semibold" id="stepper-total-ep">de ${activeSeason.totalEps || '?'}</span>
                   </div>
                 </div>
 
                 <div class="flex items-center gap-2">
-                  <button id="btn-step-dec" aria-label="Decrementar episodio" class="w-12 h-12 rounded-xl bg-surface-container-high hover:bg-surface-bright text-on-surface flex items-center justify-center active:scale-95 transition-all border border-white/5">
-                    <span class="material-symbols-outlined text-[24px]">remove</span>
+                  <button id="btn-step-dec" aria-label="Decrementar episodio" class="w-11 h-11 rounded-lg bg-white hover:bg-surface-container text-[#18181B] border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none flex items-center justify-center transition-all">
+                    <span class="material-symbols-outlined text-[22px]">remove</span>
                   </button>
-                  <button id="btn-step-inc" aria-label="Incrementar episodio" class="w-12 h-12 rounded-xl bg-primary-container hover:bg-primary-container/80 text-on-primary-container flex items-center justify-center active:scale-95 transition-all shadow-[0_0_12px_rgba(160,120,255,0.4)]">
-                    <span class="material-symbols-outlined text-[24px]">add</span>
+                  <button id="btn-step-inc" aria-label="Incrementar episodio" class="w-11 h-11 rounded-lg bg-[#1D4ED8] hover:bg-[#1e40af] text-white border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none flex items-center justify-center transition-all">
+                    <span class="material-symbols-outlined text-[22px]">add</span>
                   </button>
                 </div>
               </div>
@@ -205,19 +205,19 @@ window.AniVault.views = window.AniVault.views || {};
               <!-- Progress Meter Bar -->
               <div class="flex flex-col gap-1.5">
                 <div class="flex justify-between text-xs">
-                  <span id="season-ep-summary-text" class="text-on-surface-variant">Capítulo ${activeSeason.currentEp} de ${activeSeason.totalEps || '?'} emitidos</span>
-                  <span class="text-secondary font-bold font-mono" id="season-percent-label">${progressPercent}% completado</span>
+                  <span id="season-ep-summary-text" class="text-on-surface-variant font-medium">Capítulo ${activeSeason.currentEp} de ${activeSeason.totalEps || '?'} emitidos</span>
+                  <span class="text-[#059669] font-bold font-mono tabular-nums" id="season-percent-label">${progressPercent}% completado</span>
                 </div>
-                <div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
-                  <div id="season-progress-bar" class="h-full bg-secondary transition-all duration-300 rounded-full" style="width: ${progressPercent}%"></div>
+                <div class="w-full h-2 rounded-full bg-surface-container-low border border-[#18181B] overflow-hidden">
+                  <div id="season-progress-bar" class="h-full bg-[#059669] transition-all duration-300 rounded-full" style="width: ${progressPercent}%"></div>
                 </div>
               </div>
 
               <!-- Episode Quick Matrix Chips Container -->
               <div class="flex flex-col gap-2 pt-1">
                 <div class="flex items-center justify-between">
-                  <span class="text-xs text-outline uppercase font-bold tracking-wider">Acceso Directo a Capítulos</span>
-                  <span class="text-[11px] font-mono text-primary flex items-center gap-1">
+                  <span class="text-xs text-on-surface-variant uppercase font-bold tracking-wider">Acceso Directo a Capítulos</span>
+                  <span class="text-[11px] font-mono text-[#1D4ED8] font-bold flex items-center gap-1">
                     <span class="material-symbols-outlined text-[13px]">bolt</span> Autoguardado Instantáneo
                   </span>
                 </div>
@@ -232,33 +232,33 @@ window.AniVault.views = window.AniVault.views || {};
           <!-- Movies & OVAs Linked Section -->
           <div class="flex flex-col gap-3 mt-4">
             <div class="flex items-center justify-between">
-              <h2 class="font-display font-bold text-lg text-on-surface flex items-center gap-2">
-                <span class="material-symbols-outlined text-secondary text-[22px]">movie</span>
+              <h2 class="font-display font-bold text-lg text-[#18181B] flex items-center gap-2">
+                <span class="material-symbols-outlined text-[#1D4ED8] text-[22px]">movie</span>
                 Películas y Especiales
               </h2>
-              <span id="movies-counter-label" class="text-xs text-outline font-mono">${(anime.movies || []).length} vinculadas</span>
+              <span id="movies-counter-label" class="text-xs text-on-surface-variant font-mono font-bold">${(anime.movies || []).length} vinculadas</span>
             </div>
 
             <div id="movies-list-container" class="flex flex-col gap-2">
               ${this.renderMoviesList(anime.movies)}
             </div>
 
-            <button id="btn-add-movie-prompt" class="w-full py-2.5 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-primary text-xs font-bold flex items-center justify-center gap-2 transition-all border border-white/5">
+            <button id="btn-add-movie-prompt" class="w-full py-2.5 rounded-xl bg-white hover:bg-surface-container-low text-[#1D4ED8] text-xs font-bold flex items-center justify-center gap-2 transition-all border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none">
               <span class="material-symbols-outlined text-[18px]">add</span>
               <span>Vincular Película u OVA</span>
             </button>
           </div>
 
           <!-- Personal Notes Section with Micro-Autosave -->
-          <div class="bg-surface-container-low rounded-2xl p-4 border border-white/5 shadow-md flex flex-col gap-2.5 mt-4">
+          <div class="bg-white rounded-xl p-4 border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] flex flex-col gap-2.5 mt-4">
             <div class="flex items-center justify-between">
-              <span class="font-display font-bold text-sm text-on-surface flex items-center gap-2">
-                <span class="material-symbols-outlined text-primary text-[18px]">sticky_note_2</span>
+              <span class="font-display font-bold text-sm text-[#18181B] flex items-center gap-2">
+                <span class="material-symbols-outlined text-[#1D4ED8] text-[18px]">sticky_note_2</span>
                 Notas Personales y Teorías
               </span>
-              <span id="notes-status" class="text-[11px] font-mono text-outline">Guardado</span>
+              <span id="notes-status" class="text-[11px] font-mono font-bold text-[#059669]">Guardado</span>
             </div>
-            <textarea id="notes-textarea" rows="3" class="w-full bg-surface-container rounded-xl p-3 text-xs md:text-sm text-on-surface placeholder:text-outline border border-white/5 focus:outline-none focus:border-primary/40 resize-none transition-all" placeholder="Escribe observaciones, fechas de estreno o enlaces...">${anime.notes || ''}</textarea>
+            <textarea id="notes-textarea" rows="3" class="w-full bg-surface-container-low rounded-lg p-3 text-xs md:text-sm text-[#18181B] placeholder:text-outline border-[1.5px] border-[#18181B] focus:outline-none focus:bg-white resize-none transition-all" placeholder="Escribe observaciones, fechas de estreno o enlaces...">${anime.notes || ''}</textarea>
           </div>
 
         </div>
@@ -276,12 +276,12 @@ window.AniVault.views = window.AniVault.views || {};
         const isCurrent = i === current;
         const pad = i < 10 ? '0' + i : i;
         html += `
-          <button data-ep="${i}" class="chip-ep flex flex-col items-center justify-center py-2 rounded-xl text-xs font-mono font-bold transition-all active:scale-95 border ${
+          <button data-ep="${i}" class="chip-ep flex flex-col items-center justify-center py-2 rounded-lg text-xs font-mono font-bold transition-all active:translate-x-[1px] active:translate-y-[1px] active:shadow-none border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] ${
             isCurrent 
-              ? 'bg-secondary-container text-on-secondary-container border-secondary/40 shadow-[0_0_10px_rgba(76,215,246,0.3)]' 
+              ? 'bg-[#1D4ED8] text-white' 
               : isDone 
-                ? 'bg-tertiary-container/30 text-tertiary border-tertiary/20' 
-                : 'bg-surface-container-high text-on-surface-variant/70 border-transparent hover:text-on-surface'
+                ? 'bg-[#059669]/15 text-[#059669]' 
+                : 'bg-white text-on-surface-variant hover:text-[#18181B]'
           }">
             <span class="text-[11px]">E${pad}</span>
           </button>
@@ -293,7 +293,7 @@ window.AniVault.views = window.AniVault.views || {};
     renderMoviesList(movies) {
       if (!movies || movies.length === 0) {
         return `
-          <div class="p-4 rounded-xl bg-surface-container-low/60 border border-dashed border-white/10 text-center text-xs text-outline">
+          <div class="p-4 rounded-xl bg-surface-container-low border-[1.5px] border-dashed border-[#18181B]/30 text-center text-xs text-on-surface-variant">
             No hay películas u OVAs vinculadas a este anime todavía.
           </div>
         `;
@@ -301,21 +301,21 @@ window.AniVault.views = window.AniVault.views || {};
       return movies.map((m, mIdx) => {
         const isOva = m.type === 'ova';
         return `
-        <div class="bg-surface-container-low rounded-2xl p-3 border border-white/5 shadow-md flex items-center justify-between gap-3">
+        <div class="bg-white rounded-xl p-3 border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] flex items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
-            <div class="w-12 h-14 rounded-xl bg-surface-container-high flex flex-col items-center justify-center ${isOva ? 'text-primary' : 'text-secondary'} shrink-0 border border-white/5">
+            <div class="w-12 h-14 rounded-lg bg-surface-container-low flex flex-col items-center justify-center ${isOva ? 'text-[#1D4ED8]' : 'text-[#059669]'} shrink-0 border-[1.5px] border-[#18181B]">
               <span class="material-symbols-outlined text-[20px]">${isOva ? 'video_library' : 'theaters'}</span>
               <span class="text-[9px] font-bold font-mono uppercase mt-0.5">${m.duration || (isOva ? 'OVA' : 'FILM')}</span>
             </div>
             <div class="flex flex-col min-w-0">
               <div class="flex items-center gap-1.5 min-w-0">
-                <span class="px-1.5 py-0.5 rounded text-[9px] font-bold font-mono uppercase shrink-0 ${isOva ? 'bg-primary/15 text-primary' : 'bg-secondary/15 text-secondary'}">${isOva ? 'OVA' : 'Película'}</span>
-                <h4 class="font-display font-bold text-sm text-on-surface truncate">${m.title}</h4>
+                <span class="px-1.5 py-0.5 rounded text-[9px] font-bold font-mono uppercase shrink-0 border ${isOva ? 'bg-[#1D4ED8]/10 text-[#1D4ED8] border-[#1D4ED8]/30' : 'bg-[#059669]/10 text-[#059669] border-[#059669]/30'}">${isOva ? 'OVA' : 'Película'}</span>
+                <h4 class="font-display font-bold text-sm text-[#18181B] truncate">${m.title}</h4>
               </div>
               <p class="text-xs text-on-surface-variant truncate">${m.synopsis || (isOva ? 'OVA / Especial vinculado' : 'Película oficial vinculada')}</p>
             </div>
           </div>
-          <button data-movie-idx="${mIdx}" class="btn-toggle-movie px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-all ${m.completed ? 'bg-tertiary-container/30 text-tertiary' : 'bg-surface-container-high text-on-surface-variant'}">
+          <button data-movie-idx="${mIdx}" class="btn-toggle-movie px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 shrink-0 transition-all border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none ${m.completed ? 'bg-[#059669] text-white' : 'bg-surface-container-low text-[#18181B]'}">
             <span class="material-symbols-outlined text-[14px]">${m.completed ? 'check_circle' : 'schedule'}</span>
             <span>${m.completed ? 'Visto' : 'Pendiente'}</span>
           </button>
@@ -385,7 +385,7 @@ window.AniVault.views = window.AniVault.views || {};
           const icon = favBtn.querySelector('.material-symbols-outlined');
           if (icon) {
             icon.style.fontVariationSettings = isFav ? "'FILL' 1" : "'FILL' 0";
-            icon.className = `material-symbols-outlined text-[20px] ${isFav ? 'text-amber-400' : 'text-outline'}`;
+            icon.className = `material-symbols-outlined text-[20px] ${isFav ? 'text-[#D97706]' : 'text-outline'}`;
           }
           window.AniVault.ui.showToast(isFav ? 'Añadido a favoritos ⭐' : 'Retirado de favoritos', 'star');
         };
@@ -454,9 +454,9 @@ window.AniVault.views = window.AniVault.views || {};
 
           // Actualizar títulos y estado de la temporada activa en el DOM
           document.querySelectorAll('.season-tab-btn').forEach(t => {
-            t.className = 'season-tab-btn flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all text-center flex items-center justify-center gap-1.5 shrink-0 text-on-surface-variant hover:text-on-surface border border-transparent';
+            t.className = 'season-tab-btn flex-1 py-2 px-3 rounded-lg text-xs font-bold transition-all text-center flex items-center justify-center gap-1.5 shrink-0 text-on-surface-variant hover:text-[#18181B] border-[1.5px] border-transparent';
           });
-          tab.className = 'season-tab-btn flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all text-center flex items-center justify-center gap-1.5 shrink-0 bg-surface-container-high text-on-surface shadow-md border border-white/10';
+          tab.className = 'season-tab-btn flex-1 py-2 px-3 rounded-lg text-xs font-bold transition-all text-center flex items-center justify-center gap-1.5 shrink-0 bg-surface-container-lowest text-[#18181B] border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B]';
 
           const titleEl = document.getElementById('active-season-title');
           if (titleEl) titleEl.textContent = season.name;
@@ -633,7 +633,7 @@ window.AniVault.views = window.AniVault.views || {};
         document.addEventListener('click', closeStatusMenu);
 
         const statusNames = { 'airing': 'En Emisión', 'completed': 'Finalizada', 'planning': 'Pendiente', 'dropped': 'Dropeada' };
-        const statusColors = { 'airing': 'bg-secondary', 'completed': 'bg-tertiary', 'planning': 'bg-amber-400', 'dropped': 'bg-error' };
+        const statusColors = { 'airing': 'bg-[#059669]', 'completed': 'bg-[#1D4ED8]', 'planning': 'bg-[#D97706]', 'dropped': 'bg-[#ba1a1a]' };
 
         container.querySelectorAll('.status-option').forEach(opt => {
           opt.onclick = async (e) => {

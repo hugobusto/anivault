@@ -54,9 +54,9 @@ window.AniVault = window.AniVault || {};
       const icon = icons[type] || 'info';
 
       const toast = document.createElement('div');
-      toast.className = 'toast-enter flex items-center gap-2 bg-surface-container-high/95 backdrop-blur-md px-4 py-3 rounded-2xl text-xs font-semibold text-on-surface shadow-2xl border border-white/10 pointer-events-auto';
+      toast.className = 'toast-enter flex items-center gap-2 bg-white px-4 py-3 rounded-xl text-xs font-bold text-[#18181B] border-[1.5px] border-[#18181B] shadow-[3px_3px_0px_#18181B] pointer-events-auto';
       toast.innerHTML = `
-        <span class="material-symbols-outlined text-primary text-[18px]">${icon}</span>
+        <span class="material-symbols-outlined text-[#1D4ED8] text-[18px]">${icon}</span>
         <span class="flex-1">${message}</span>
       `;
 
@@ -88,8 +88,8 @@ window.AniVault = window.AniVault || {};
           if (input.type === 'select' && Array.isArray(input.options)) {
             return `
               <div class="flex flex-col gap-1 text-left">
-                <label class="text-[11px] font-bold text-outline uppercase" for="${input.id}">${input.label}</label>
-                <select id="${input.id}" class="w-full bg-surface-container px-3 py-2 rounded-xl text-xs text-on-surface border border-white/10 focus:outline-none focus:border-primary">
+                <label class="text-[11px] font-bold text-[#18181B] uppercase" for="${input.id}">${input.label}</label>
+                <select id="${input.id}" class="w-full bg-white px-3 py-2 rounded-lg text-xs text-[#18181B] border-[1.5px] border-[#18181B] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20">
                   ${input.options.map(opt => `<option value="${opt.value}" ${opt.value === input.value ? 'selected' : ''}>${opt.label}</option>`).join('')}
                 </select>
               </div>
@@ -97,7 +97,7 @@ window.AniVault = window.AniVault || {};
           }
           return `
             <div class="flex flex-col gap-1 text-left">
-              <label class="text-[11px] font-bold text-outline uppercase" for="${input.id}">${input.label}</label>
+              <label class="text-[11px] font-bold text-[#18181B] uppercase" for="${input.id}">${input.label}</label>
               <input 
                 id="${input.id}" 
                 type="${input.type || 'text'}" 
@@ -106,7 +106,7 @@ window.AniVault = window.AniVault || {};
                 max="${input.max || ''}" 
                 value="${input.value !== undefined ? input.value : ''}" 
                 placeholder="${input.placeholder || ''}" 
-                class="w-full bg-surface-container px-3 py-2 rounded-xl text-xs text-on-surface border border-white/10 focus:outline-none focus:border-primary"
+                class="w-full bg-white px-3 py-2 rounded-lg text-xs text-[#18181B] border-[1.5px] border-[#18181B] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20"
               />
             </div>
           `;
@@ -114,13 +114,13 @@ window.AniVault = window.AniVault || {};
       }
 
       this.modalContainer.innerHTML = `
-        <div class="bg-surface-container-low rounded-2xl p-5 border border-white/10 shadow-2xl w-full max-w-sm flex flex-col gap-3 scale-95 transition-transform" onclick="event.stopPropagation()">
-          <h3 class="font-display font-extrabold text-base text-on-surface">${title}</h3>
+        <div class="bg-white rounded-xl p-5 border-[1.5px] border-[#18181B] shadow-[4px_4px_0px_#18181B] w-full max-w-sm flex flex-col gap-3 transition-transform" onclick="event.stopPropagation()">
+          <h3 class="font-display font-extrabold text-base text-[#18181B]">${title}</h3>
           ${message ? `<p class="text-xs text-on-surface-variant leading-relaxed">${message}</p>` : ''}
           ${inputsHtml ? `<div class="flex flex-col gap-2.5 my-1">${inputsHtml}</div>` : ''}
           <div class="flex items-center justify-end gap-2 mt-2">
-            <button id="modal-cancel-btn" class="px-3 py-2 rounded-xl text-xs font-semibold text-outline hover:text-on-surface">${cancelText}</button>
-            <button id="modal-confirm-btn" class="px-4 py-2 rounded-xl text-xs font-bold ${confirmClass} active:scale-95 transition-transform shadow-md">${confirmText}</button>
+            <button id="modal-cancel-btn" class="px-3 py-2 rounded-lg text-xs font-bold text-on-surface-variant hover:text-[#18181B]">${cancelText}</button>
+            <button id="modal-confirm-btn" class="px-4 py-2 rounded-lg text-xs font-bold ${confirmClass === 'bg-primary text-on-primary' ? 'bg-[#1D4ED8] text-white' : confirmClass} border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all">${confirmText}</button>
           </div>
         </div>
       `;
@@ -178,23 +178,23 @@ window.AniVault = window.AniVault || {};
       ];
 
       this.modalContainer.innerHTML = `
-        <div class="bg-surface-container-low rounded-2xl p-5 border border-white/10 shadow-2xl w-full max-w-md flex flex-col gap-4 scale-95 transition-transform" onclick="event.stopPropagation()">
+        <div class="bg-white rounded-2xl p-5 border-[1.5px] border-[#18181B] shadow-[3px_4px_0px_#18181B] w-full max-w-md flex flex-col gap-4 transition-transform" onclick="event.stopPropagation()">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <span class="material-symbols-outlined text-primary text-[20px]">tune</span>
-              <h3 class="font-display font-extrabold text-base text-on-surface">Filtros Avanzados y Ordenación</h3>
+              <span class="material-symbols-outlined text-[#1D4ED8] text-[20px]">tune</span>
+              <h3 class="font-display font-extrabold text-base text-[#18181B]">Filtros Avanzados y Ordenación</h3>
             </div>
-            <button id="filter-modal-close" class="text-outline hover:text-on-surface p-1">
+            <button id="filter-modal-close" class="text-on-surface-variant hover:text-[#18181B] p-1">
               <span class="material-symbols-outlined text-[18px]">close</span>
             </button>
           </div>
 
           <!-- Ordenación -->
           <div class="flex flex-col gap-1.5">
-            <span class="text-[11px] font-bold text-outline uppercase tracking-wider">Criterio de Ordenación</span>
+            <span class="text-[11px] font-bold text-on-surface-variant uppercase tracking-wider">Criterio de Ordenación</span>
             <div class="grid grid-cols-2 gap-2">
               ${sorts.map(s => `
-                <button type="button" data-sort="${s.id}" class="filter-sort-choice p-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition-all text-left ${s.id === currentSort ? 'bg-primary/20 text-primary border-primary/40' : 'bg-surface-container text-on-surface-variant border-white/5 hover:bg-surface-container-high'}">
+                <button type="button" data-sort="${s.id}" class="filter-sort-choice p-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 border-[1.5px] transition-all text-left ${s.id === currentSort ? 'bg-[#1D4ED8] text-white border-[#18181B] shadow-[2px_2px_0px_#18181B]' : 'bg-[#fbf8fc] text-[#18181B] border-[#18181B]/30 hover:border-[#18181B]'}">
                   <span class="material-symbols-outlined text-[15px]">${s.icon}</span>
                   <span>${s.label}</span>
                 </button>
@@ -204,10 +204,10 @@ window.AniVault = window.AniVault || {};
 
           <!-- Géneros -->
           <div class="flex flex-col gap-1.5">
-            <span class="text-[11px] font-bold text-outline uppercase tracking-wider">Filtrar por Género</span>
+            <span class="text-[11px] font-bold text-on-surface-variant uppercase tracking-wider">Filtrar por Género</span>
             <div class="flex flex-wrap gap-1.5">
               ${genres.map(g => `
-                <button type="button" data-genre="${g}" class="filter-genre-choice px-2.5 py-1 rounded-full text-xs font-medium border transition-all ${g === currentGenre ? 'bg-secondary/20 text-secondary border-secondary/40 font-bold' : 'bg-surface-container text-on-surface-variant border-white/5 hover:bg-surface-container-high'}">
+                <button type="button" data-genre="${g}" class="filter-genre-choice px-2.5 py-1 rounded-full text-xs font-semibold border-[1.5px] transition-all ${g === currentGenre ? 'bg-[#1D4ED8] text-white border-[#18181B] shadow-[2px_2px_0px_#18181B]' : 'bg-[#fbf8fc] text-[#18181B] border-[#18181B]/30 hover:border-[#18181B]'}">
                   ${g === 'all' ? 'Todos los géneros' : g}
                 </button>
               `).join('')}
@@ -216,11 +216,11 @@ window.AniVault = window.AniVault || {};
 
           <!-- Formato -->
           <div class="flex flex-col gap-1.5">
-            <span class="text-[11px] font-bold text-outline uppercase tracking-wider">Formato de Contenido</span>
-            <div class="flex flex-col gap-1">
+            <span class="text-[11px] font-bold text-on-surface-variant uppercase tracking-wider">Formato de Contenido</span>
+            <div class="flex flex-col gap-1.5">
               ${formats.map(f => `
-                <label class="flex items-center gap-2 px-3 py-2 rounded-xl bg-surface-container border border-white/5 cursor-pointer hover:bg-surface-container-high text-xs font-medium text-on-surface">
-                  <input type="radio" name="filter-format" value="${f.id}" ${f.id === currentFormat ? 'checked' : ''} class="text-primary focus:ring-0 bg-surface-container-highest border-white/20"/>
+                <label class="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#fbf8fc] border-[1.5px] border-[#18181B]/30 hover:border-[#18181B] cursor-pointer text-xs font-semibold text-[#18181B]">
+                  <input type="radio" name="filter-format" value="${f.id}" ${f.id === currentFormat ? 'checked' : ''} class="text-[#1D4ED8] focus:ring-0"/>
                   <span>${f.label}</span>
                 </label>
               `).join('')}
@@ -228,11 +228,11 @@ window.AniVault = window.AniVault || {};
           </div>
 
           <!-- Botones de Acción -->
-          <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
-            <button id="btn-reset-filters" class="text-xs font-semibold text-outline hover:text-on-surface p-2">Restablecer Todo</button>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#18181B]/15">
+            <button id="btn-reset-filters" class="text-xs font-semibold text-on-surface-variant hover:text-[#18181B] p-2">Restablecer Todo</button>
             <div class="flex items-center gap-2">
-              <button id="btn-cancel-filters" class="px-3 py-2 rounded-xl text-xs font-semibold text-outline hover:text-on-surface">Cancelar</button>
-              <button id="btn-apply-filters" class="px-4 py-2 rounded-xl text-xs font-bold bg-primary text-on-primary shadow-md active:scale-95 transition-all">Aplicar Filtros</button>
+              <button id="btn-cancel-filters" class="px-3 py-2 rounded-xl text-xs font-semibold text-on-surface-variant hover:text-[#18181B]">Cancelar</button>
+              <button id="btn-apply-filters" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#1D4ED8] text-white border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_#18181B] transition-all">Aplicar Filtros</button>
             </div>
           </div>
         </div>
@@ -248,9 +248,9 @@ window.AniVault = window.AniVault || {};
         btn.onclick = () => {
           selectedSort = btn.getAttribute('data-sort');
           this.modalContainer.querySelectorAll('.filter-sort-choice').forEach(b => {
-            b.className = 'filter-sort-choice p-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition-all text-left bg-surface-container text-on-surface-variant border-white/5 hover:bg-surface-container-high';
+            b.className = 'filter-sort-choice p-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 border-[1.5px] transition-all text-left bg-[#fbf8fc] text-[#18181B] border-[#18181B]/30 hover:border-[#18181B]';
           });
-          btn.className = 'filter-sort-choice p-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition-all text-left bg-primary/20 text-primary border-primary/40';
+          btn.className = 'filter-sort-choice p-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 border-[1.5px] transition-all text-left bg-[#1D4ED8] text-white border-[#18181B] shadow-[2px_2px_0px_#18181B]';
         };
       });
 
@@ -258,9 +258,9 @@ window.AniVault = window.AniVault || {};
         btn.onclick = () => {
           selectedGenre = btn.getAttribute('data-genre');
           this.modalContainer.querySelectorAll('.filter-genre-choice').forEach(b => {
-            b.className = 'filter-genre-choice px-2.5 py-1 rounded-full text-xs font-medium border transition-all bg-surface-container text-on-surface-variant border-white/5 hover:bg-surface-container-high';
+            b.className = 'filter-genre-choice px-2.5 py-1 rounded-full text-xs font-semibold border-[1.5px] transition-all bg-[#fbf8fc] text-[#18181B] border-[#18181B]/30 hover:border-[#18181B]';
           });
-          btn.className = 'filter-genre-choice px-2.5 py-1 rounded-full text-xs font-medium border transition-all bg-secondary/20 text-secondary border-secondary/40 font-bold';
+          btn.className = 'filter-genre-choice px-2.5 py-1 rounded-full text-xs font-semibold border-[1.5px] transition-all bg-[#1D4ED8] text-white border-[#18181B] shadow-[2px_2px_0px_#18181B]';
         };
       });
 
