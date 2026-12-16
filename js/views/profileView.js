@@ -12,6 +12,7 @@ window.AniVault.views = window.AniVault.views || {};
       const supabase = window.AniVault.supabaseService;
       const user = store.getUser();
       const rankInfo = store.getRankInfo();
+      const metrics = store.getMetrics();
       const isAuthenticated = supabase && supabase.isAuthenticated();
       const authProfile = isAuthenticated ? supabase.getAuthUserProfile() : null;
       const lastSync = (supabase && supabase.getLastSync()) || user.lastSync;
@@ -135,41 +136,69 @@ window.AniVault.views = window.AniVault.views || {};
             `}
           </div>
 
-          <!-- Telegram Bot Section -->
+          <!-- Estadísticas de Colección -->
           <div class="bg-white rounded-2xl p-4 border-[1.5px] border-[#18181B] shadow-[2px_3px_0px_#18181B] flex flex-col gap-3">
             <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <div class="w-7 h-7 rounded-lg bg-[#EFF6FF] border border-[#18181B] text-[#1D4ED8] flex items-center justify-center">
-                  <span class="material-symbols-outlined text-[18px]">send</span>
+              <h3 class="font-display font-extrabold text-base text-[#18181B]">Estadísticas de Colección</h3>
+              <span class="text-[11px] font-bold text-[#1D4ED8] flex items-center gap-1">
+                <span class="material-symbols-outlined text-[14px]">trending_up</span> En tiempo real
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="bg-surface-container-low rounded-xl p-3 border-[1.5px] border-[#18181B] flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-lg bg-[#EFF6FF] border border-[#18181B] text-[#1D4ED8] flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]">video_library</span>
                 </div>
-                <h3 class="font-display font-bold text-sm text-[#18181B]">Bot de Telegram (@AniVaultBot)</h3>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-display font-extrabold text-lg text-[#18181B] leading-none tabular-nums">${metrics.totalAnimes}</span>
+                  <span class="text-[11px] text-on-surface-variant font-medium truncate mt-0.5">Animes en Bóveda</span>
+                </div>
               </div>
-              <span class="text-[10px] font-mono font-bold text-[#1D4ED8] bg-[#EFF6FF] border border-[#1D4ED8]/30 px-2 py-0.5 rounded-full">Telegram API</span>
-            </div>
 
-            <p class="text-xs text-on-surface-variant leading-relaxed">
-              Puedes consultar tus series y sumar capítulos directamente chateando con tu bot de Telegram desde el móvil.
-            </p>
+              <div class="bg-surface-container-low rounded-xl p-3 border-[1.5px] border-[#18181B] flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-lg bg-[#ECFDF5] border border-[#18181B] text-[#059669] flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]">auto_stories</span>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-display font-extrabold text-lg text-[#18181B] leading-none tabular-nums">${metrics.totalSeasons}</span>
+                  <span class="text-[11px] text-on-surface-variant font-medium truncate mt-0.5">Temporadas</span>
+                </div>
+              </div>
 
-            <div class="bg-surface-container-low p-3 rounded-xl border-[1.5px] border-[#18181B] flex flex-col gap-1.5 font-mono text-[11px]">
-              <span class="text-[#1D4ED8] font-bold">Comandos disponibles en Telegram:</span>
-              <div class="text-on-surface-variant flex flex-col gap-0.5">
-                <div><strong class="text-[#18181B]">/viendo</strong> - Lista tus animes en curso con su capítulo actual.</div>
-                <div><strong class="text-[#18181B]">/animes</strong> - Lista completa de tu biblioteca.</div>
-                <div><strong class="text-[#18181B]">/ep [anime] [cap]</strong> - Actualiza el capítulo visto al instante.</div>
-                <div><strong class="text-[#18181B]">/fav [anime]</strong> - Conmuta si una serie es favorita.</div>
+              <div class="bg-surface-container-low rounded-xl p-3 border-[1.5px] border-[#18181B] flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-lg bg-[#ECFDF5] border border-[#18181B] text-[#059669] flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]">play_circle</span>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-display font-extrabold text-lg text-[#18181B] leading-none tabular-nums">${metrics.totalEpisodesWatched.toLocaleString()}</span>
+                  <span class="text-[11px] text-on-surface-variant font-medium truncate mt-0.5">Episodios Vistos</span>
+                </div>
+              </div>
+
+              <div class="bg-surface-container-low rounded-xl p-3 border-[1.5px] border-[#18181B] flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-lg bg-[#EFF6FF] border border-[#18181B] text-[#1D4ED8] flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]">schedule</span>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-display font-extrabold text-lg text-[#18181B] leading-none tabular-nums">${metrics.totalHours}h</span>
+                  <span class="text-[11px] text-on-surface-variant font-medium truncate mt-0.5">Tiempo Dedicado</span>
+                </div>
               </div>
             </div>
 
-            <div>
-              <label class="block text-[11px] font-bold text-[#18181B] uppercase mb-1" for="profile-telegram-token">TELEGRAM BOT TOKEN (Opcional)</label>
-              <input id="profile-telegram-token" type="password" value="${localStorage.getItem('anivault_telegram_token') || ''}" placeholder="123456789:ABCdefGhIJKlmNoPQRstuVWXyz..." class="w-full bg-[#fbf8fc] px-3 py-2 rounded-xl text-xs font-mono text-[#18181B] placeholder:text-outline border-[1.5px] border-[#18181B] focus:outline-none"/>
-              <span class="text-[10px] text-on-surface-variant mt-1 block">Consíguelo gratis hablando con @BotFather en Telegram.</span>
+            <div class="bg-surface-container-low rounded-xl p-3 border-[1.5px] border-[#18181B] flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-lg bg-[#EFF6FF] border border-[#18181B] text-[#1D4ED8] flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]">local_fire_department</span>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="text-[11px] text-on-surface-variant font-medium">Género más visto</span>
+                  <span class="font-display font-bold text-xs text-[#18181B] truncate">${metrics.topGenre}</span>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-[#ECFDF5] border border-[#059669]/30 text-[#059669] text-[11px] font-mono font-bold shrink-0">${metrics.topGenrePercent}%</span>
             </div>
-
-            <button id="btn-save-telegram-token" class="py-2 px-3 rounded-xl bg-surface-container-low hover:bg-surface-container text-xs font-bold text-[#1D4ED8] border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all flex items-center justify-center gap-1">
-              <span class="material-symbols-outlined text-[16px]">save</span> Guardar Token de Telegram
-            </button>
           </div>
 
           <!-- Install as Native App (PWA) -->
@@ -192,32 +221,39 @@ window.AniVault.views = window.AniVault.views || {};
             </button>
           </div>
 
-          <!-- Backup & Data (JSON) -->
-          <div class="bg-white rounded-2xl p-4 border-[1.5px] border-[#18181B] shadow-[2px_3px_0px_#18181B] flex flex-col gap-3">
-            <div class="flex items-center gap-2">
-              <div class="w-7 h-7 rounded-lg bg-[#EFF6FF] border border-[#18181B] text-[#1D4ED8] flex items-center justify-center">
-                <span class="material-symbols-outlined text-[18px]">folder_zip</span>
+          <!-- Gestión y Exportación -->
+          <div class="bg-white rounded-2xl p-4 border-[1.5px] border-[#18181B] shadow-[2px_3px_0px_#18181B] flex flex-col gap-2.5">
+            <h3 class="font-display font-extrabold text-base text-[#18181B]">Gestión y Exportación</h3>
+
+            <button id="btn-export-backup-json" type="button" class="w-full p-3 rounded-xl bg-surface-container-low hover:bg-surface-container border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all flex items-center justify-between gap-3 text-left">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-lg bg-[#EFF6FF] border border-[#18181B] text-[#1D4ED8] flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]">download</span>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="text-xs font-bold text-[#18181B]">Exportar biblioteca completa</span>
+                  <span class="text-[11px] text-on-surface-variant truncate">Descarga archivo .JSON local sin conexión</span>
+                </div>
               </div>
-              <h3 class="font-display font-bold text-sm text-[#18181B]">Copias de Seguridad y Datos (JSON)</h3>
-            </div>
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0">chevron_right</span>
+            </button>
 
-            <p class="text-xs text-on-surface-variant">
-              Exporta tu biblioteca completa en un archivo JSON o restáurala en cualquier navegador sin depender de ningún servicio externo.
-            </p>
+            <button id="btn-import-backup-json-trigger" type="button" class="w-full p-3 rounded-xl bg-surface-container-low hover:bg-surface-container border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all flex items-center justify-between gap-3 text-left">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-lg bg-[#ECFDF5] border border-[#18181B] text-[#059669] flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]">upload</span>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="text-xs font-bold text-[#18181B]">Importar catálogo anime</span>
+                  <span class="text-[11px] text-on-surface-variant truncate">Restaurar desde archivo .JSON guardado</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0">chevron_right</span>
+            </button>
+            <input type="file" id="profile-import-file-input" accept=".json" class="hidden"/>
 
-            <div class="grid grid-cols-2 gap-2 mt-1">
-              <button id="btn-export-backup-json" class="py-2.5 px-3 rounded-xl bg-surface-container-low hover:bg-surface-container text-xs font-bold text-[#18181B] border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all flex items-center justify-center gap-1.5">
-                <span class="material-symbols-outlined text-[16px] text-[#1D4ED8]">download</span> Exportar Backup
-              </button>
-              
-              <button id="btn-import-backup-json-trigger" class="py-2.5 px-3 rounded-xl bg-surface-container-low hover:bg-surface-container text-xs font-bold text-[#18181B] border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all flex items-center justify-center gap-1.5">
-                <span class="material-symbols-outlined text-[16px] text-[#059669]">upload</span> Importar Backup
-              </button>
-              <input type="file" id="profile-import-file-input" accept=".json" class="hidden"/>
-            </div>
-
-            <button id="btn-reset-demo-data" class="w-full py-2.5 rounded-xl bg-[#FEE2E2]/60 hover:bg-[#FEE2E2] text-[#BA1A1A] text-xs font-bold border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all mt-1 flex items-center justify-center gap-1">
-              <span class="material-symbols-outlined text-[15px]">delete_sweep</span>
+            <button id="btn-reset-demo-data" type="button" class="w-full py-2.5 rounded-xl bg-[#FEE2E2]/60 hover:bg-[#FEE2E2] text-[#BA1A1A] text-xs font-bold border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all mt-1 flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px]">delete_sweep</span>
               <span>Vaciar toda la biblioteca</span>
             </button>
           </div>
@@ -348,20 +384,6 @@ window.AniVault.views = window.AniVault.views || {};
           } else {
             window.AniVault.ui.showToast('Error al descargar: ' + ((res && res.message) || ''), 'error');
           }
-        };
-      }
-
-      // Guardar token Telegram
-      const saveTelegramBtn = container.querySelector('#btn-save-telegram-token');
-      if (saveTelegramBtn) {
-        saveTelegramBtn.onclick = () => {
-          const token = (container.querySelector('#profile-telegram-token')?.value || '').trim();
-          if (token) {
-            localStorage.setItem('anivault_telegram_token', token);
-          } else {
-            localStorage.removeItem('anivault_telegram_token');
-          }
-          window.AniVault.ui.showToast('Token de Telegram guardado', 'info');
         };
       }
 

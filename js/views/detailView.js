@@ -42,6 +42,7 @@ window.AniVault.views = window.AniVault.views || {};
       const progressPercent = activeSeason.totalEps > 0 
         ? Math.min(100, Math.round(((Number(activeSeason.currentEp) || 0) / activeSeason.totalEps) * 100)) 
         : 0;
+      const franchiseStats = this.computeFranchiseStats(anime, seasons);
 
       container.innerHTML = `
         <div class="flex flex-col w-full pb-16">
@@ -151,8 +152,49 @@ window.AniVault.views = window.AniVault.views || {};
             </div>
           </div>
 
+          <!-- Franchise Progress Bento Card -->
+          <div class="bg-white rounded-2xl p-4 border-[1.5px] border-[#18181B] shadow-[2px_3px_0px_#18181B] flex flex-col gap-3 mt-4">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[#1D4ED8] text-[20px]">monitoring</span>
+                <h2 class="font-display font-bold text-base text-[#18181B]">Progreso de la Franquicia</h2>
+              </div>
+              <span id="franchise-percent-pill" class="px-2.5 py-0.5 rounded-full bg-[#ECFDF5] border border-[#059669]/30 text-[#059669] text-[11px] font-mono font-bold">${franchiseStats.globalPercent}% Global</span>
+            </div>
+
+            <div class="w-full h-2 rounded-full bg-surface-container-low border border-[#18181B] overflow-hidden">
+              <div id="franchise-progress-bar" class="h-full bg-[#059669] transition-all duration-300 rounded-full" style="width: ${franchiseStats.globalPercent}%"></div>
+            </div>
+
+            <div class="grid grid-cols-4 gap-2 text-center">
+              <div class="bg-surface-container-low rounded-xl py-2 px-1 border-[1.5px] border-[#18181B]">
+                <span id="franchise-seasons-count" class="block font-display font-extrabold text-base text-[#18181B] leading-tight tabular-nums">${franchiseStats.seasonsCount}</span>
+                <span class="text-[10px] text-on-surface-variant font-semibold">Temporadas</span>
+              </div>
+              <div class="bg-surface-container-low rounded-xl py-2 px-1 border-[1.5px] border-[#18181B]">
+                <span id="franchise-movies-count" class="block font-display font-extrabold text-base text-[#18181B] leading-tight tabular-nums">${franchiseStats.moviesCount}</span>
+                <span class="text-[10px] text-on-surface-variant font-semibold">${franchiseStats.moviesCount === 1 ? 'Película' : 'Películas'}</span>
+              </div>
+              <div class="bg-surface-container-low rounded-xl py-2 px-1 border-[1.5px] border-[#18181B]">
+                <span id="franchise-ovas-count" class="block font-display font-extrabold text-base text-[#18181B] leading-tight tabular-nums">${franchiseStats.ovasCount}</span>
+                <span class="text-[10px] text-on-surface-variant font-semibold">OVAs</span>
+              </div>
+              <div class="bg-surface-container-low rounded-xl py-2 px-1 border-[1.5px] border-[#18181B]">
+                <span id="franchise-ep-counter" class="block font-display font-extrabold text-base text-[#059669] leading-tight tabular-nums">${franchiseStats.watchedEps}<span class="text-[11px] text-on-surface-variant font-semibold">/${franchiseStats.totalEps}</span></span>
+                <span class="text-[10px] text-on-surface-variant font-semibold">Episodios</span>
+              </div>
+            </div>
+          </div>
+
           <!-- Seasons Tabs & Episode Tracker Section -->
           <div class="flex flex-col gap-3 mt-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display font-bold text-lg text-[#18181B] flex items-center gap-2">
+                <span class="material-symbols-outlined text-[#1D4ED8] text-[22px]">video_library</span>
+                Temporadas
+              </h2>
+              <span class="text-xs text-on-surface-variant font-mono font-bold">Total: ${seasons.length} ${seasons.length === 1 ? 'creada' : 'creadas'}</span>
+            </div>
             
             <!-- Season Navigation Tabs Bar -->
             <div id="season-tabs-bar" class="flex items-center gap-2 bg-surface-container-low p-1.5 rounded-xl border-[1.5px] border-[#18181B] overflow-x-auto no-scrollbar">
@@ -163,9 +205,6 @@ window.AniVault.views = window.AniVault.views || {};
                   <span class="season-ep-counter text-[10px] text-[#059669] font-bold tabular-nums">(${s.currentEp}/${s.totalEps || '?'})</span>
                 </button>
               `).join('')}
-              <button id="btn-add-season" title="Añadir nueva temporada" class="p-2 rounded-lg text-[#1D4ED8] hover:bg-white border-[1.5px] border-transparent hover:border-[#18181B] shrink-0 transition-all">
-                <span class="material-symbols-outlined text-[20px]">add</span>
-              </button>
             </div>
 
             <!-- Active Season Controller (Micro-Reactive Core) -->
@@ -227,6 +266,12 @@ window.AniVault.views = window.AniVault.views || {};
               </div>
 
             </div>
+
+            <!-- Add New Season Button placed below episodes -->
+            <button id="btn-add-season" type="button" class="w-full py-2.5 rounded-xl bg-white hover:bg-surface-container-low text-[#1D4ED8] text-xs font-bold flex items-center justify-center gap-2 transition-all border-[1.5px] border-[#18181B] shadow-[2px_2px_0px_#18181B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none">
+              <span class="material-symbols-outlined text-[18px]">add_circle</span>
+              <span>Añadir Nueva Temporada</span>
+            </button>
           </div>
 
           <!-- Movies & OVAs Linked Section -->
@@ -324,6 +369,47 @@ window.AniVault.views = window.AniVault.views || {};
       }).join('');
     },
 
+    computeFranchiseStats(anime, seasonsList = null) {
+      const seasons = seasonsList || (anime.seasons && anime.seasons.length > 0
+        ? anime.seasons
+        : [{ name: 'Temporada 1', currentEp: 1, totalEps: 12, status: 'airing' }]);
+      const extras = anime.movies || [];
+      const moviesCount = extras.filter(m => (m.type || 'movie') === 'movie').length;
+      const ovasCount = extras.filter(m => m.type === 'ova').length;
+      const watchedEps = seasons.reduce((acc, s) => acc + (Number(s.currentEp) || 0), 0);
+      const totalEps = seasons.reduce((acc, s) => acc + (Number(s.totalEps) || 0), 0);
+      const completedExtras = extras.filter(m => Boolean(m.completed)).length;
+      const totalUnits = totalEps + extras.length;
+      const doneUnits = Math.min(totalEps, watchedEps) + completedExtras;
+      const globalPercent = totalUnits > 0 ? Math.min(100, Math.round((doneUnits / totalUnits) * 100)) : 0;
+      return {
+        seasonsCount: seasons.length,
+        moviesCount,
+        ovasCount,
+        watchedEps,
+        totalEps,
+        globalPercent
+      };
+    },
+
+    updateFranchiseProgressDOM(anime) {
+      if (!anime) return;
+      const stats = this.computeFranchiseStats(anime);
+      const pill = document.getElementById('franchise-percent-pill');
+      const bar = document.getElementById('franchise-progress-bar');
+      const epCounter = document.getElementById('franchise-ep-counter');
+      const seasonsEl = document.getElementById('franchise-seasons-count');
+      const moviesEl = document.getElementById('franchise-movies-count');
+      const ovasEl = document.getElementById('franchise-ovas-count');
+
+      if (pill) pill.textContent = `${stats.globalPercent}% Global`;
+      if (bar) bar.style.width = `${stats.globalPercent}%`;
+      if (epCounter) epCounter.innerHTML = `${stats.watchedEps}<span class="text-[11px] text-on-surface-variant font-semibold">/${stats.totalEps}</span>`;
+      if (seasonsEl) seasonsEl.textContent = stats.seasonsCount;
+      if (moviesEl) moviesEl.textContent = stats.moviesCount;
+      if (ovasEl) ovasEl.textContent = stats.ovasCount;
+    },
+
     // Micro-parche del DOM sin reconstruir la vista
     patchEpisodeDOM(patchData) {
       const epEl = document.getElementById('stepper-current-ep');
@@ -352,6 +438,11 @@ window.AniVault.views = window.AniVault.views || {};
           dot.className = `season-dot w-1.5 h-1.5 rounded-full ${patchData.season.status === 'completed' ? 'bg-tertiary' : 'bg-secondary'}`;
         }
       }
+
+      if (patchData.anime) {
+        this.currentAnime = patchData.anime;
+      }
+      this.updateFranchiseProgressDOM(this.currentAnime);
     },
 
     bindChipClicks() {
@@ -516,6 +607,7 @@ window.AniVault.views = window.AniVault.views || {};
                 moviesList.innerHTML = this.renderMoviesList(updated.movies);
                 bindMovieToggles();
               }
+              this.updateFranchiseProgressDOM(updated);
             }
           };
         });
@@ -563,6 +655,7 @@ window.AniVault.views = window.AniVault.views || {};
                   bindMovieToggles();
                 }
                 if (counter) counter.textContent = `${(updated.movies || []).length} vinculadas`;
+                this.updateFranchiseProgressDOM(updated);
                 window.AniVault.ui.showToast(selectedType === 'ova' ? 'OVA vinculada correctamente' : 'Película vinculada correctamente', 'success');
               }
             }

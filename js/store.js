@@ -426,11 +426,15 @@ window.AniVault = window.AniVault || {};
     getMetrics() {
       let totalWatchedMinutes = 0;
       let totalEpisodesWatched = 0;
+      let totalSeasons = 0;
       let ratingsSum = 0;
       let ratedCount = 0;
+      const genreCounts = {};
+      let genreMentions = 0;
 
       this.animes.forEach(a => {
         if (Array.isArray(a.seasons)) {
+          totalSeasons += a.seasons.length;
           a.seasons.forEach(s => {
             const ep = Number(s.currentEp) || 0;
             totalEpisodesWatched += ep;
@@ -446,7 +450,25 @@ window.AniVault = window.AniVault || {};
           ratingsSum += Number(a.rating);
           ratedCount++;
         }
+        if (a.genres && typeof a.genres === 'string') {
+          a.genres
+            .split(/[,•/|;]+/)
+            .map(g => g.trim())
+            .filter(Boolean)
+            .forEach(g => {
+              genreCounts[g] = (genreCounts[g] || 0) + 1;
+              genreMentions++;
+            });
+        }
       });
+
+      const sortedGenres = Object.entries(genreCounts).sort((a, b) => b[1] - a[1]);
+      const topGenre = sortedGenres.length > 0
+        ? sortedGenres.slice(0, 2).map(([g]) => g).join(' / ')
+        : 'Sin géneros aún';
+      const topGenrePercent = sortedGenres.length > 0 && genreMentions > 0
+        ? Math.round((sortedGenres[0][1] / Math.max(1, this.animes.length)) * 100)
+        : 0;
 
       const totalHours = Math.round(totalWatchedMinutes / 60);
       const avgRating = ratedCount > 0 ? (ratingsSum / ratedCount).toFixed(1) : '0.0';
@@ -454,7 +476,10 @@ window.AniVault = window.AniVault || {};
       return {
         totalHours,
         totalEpisodesWatched,
+        totalSeasons,
         avgRating,
+        topGenre,
+        topGenrePercent,
         totalAnimes: this.animes.length,
         favoritesCount: this.animes.filter(a => a.favorite).length
       };
